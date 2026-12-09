@@ -7,17 +7,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Cormorant+Garamond:wght@500;600;700&family=Marcellus+SC&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
   <script src="data.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" integrity="sha512-GsLlZN/3F2ErC5Cc1WRYToPdHZ+Aac74bfmHzRlQsapqiWeZOip3vF5e9V9gdIyejh5TFCuVZqWnm3MXspcQmw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <style>
     :root {
-      --rose: #B85C74;
-      --rose-deep: #7C3A4C;
+      --rose: #FF9F43;
+      --rose-deep: #FF6B00;
       --gold: #D8A24B;
       --gold-light: #EFCB8B;
-      --cream: #FBF1E9;
-      --ivory: #FFFDFB;
+      --cream: #18181C;
+      --ivory: #FFFFFF;
       --line: #EFDCD9;
-      --text: #3A2A2E;
-      --muted: #93807E;
+      --text: #18181C;
+      --muted: #52525B;
     }
     
     * {
@@ -64,7 +65,7 @@
     
     /* Header Section */
     .menu-header {
-      background-image: linear-gradient(180deg, rgba(251, 241, 233, 0) 0%, rgba(251, 241, 233, 0.4) 40%, rgba(251, 241, 233, 0.9) 75%, rgba(251, 241, 233, 1) 100%), url('assets/royal_buffet_setup.png');
+      background-image: linear-gradient(180deg, rgba(24, 24, 28, 0) 0%, rgba(24, 24, 28, 0.4) 40%, rgba(24, 24, 28, 0.9) 75%, rgba(24, 24, 28, 1) 100%), url('assets/royal_buffet_setup.png');
       background-size: cover;
       background-position: center 25%;
       padding: 130px 20px 40px 20px;
@@ -183,6 +184,7 @@
       cursor: pointer;
       box-shadow: 0 4px 15px rgba(124, 58, 76, 0.04);
       transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 10;
     }
     
     .lang-toggle-btn:hover {
@@ -203,12 +205,12 @@
     
     /* Category Filter Bar */
     .filter-bar-wrapper {
-      background: var(--ivory);
+      background: #18181C;
       position: sticky;
       top: 0;
       z-index: 100;
-      border-bottom: 1px solid var(--line);
-      box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+      border-bottom: 1px solid #2E2E32;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.25);
     }
     
     .filter-bar {
@@ -224,14 +226,14 @@
     }
     
     .filter-bar::-webkit-scrollbar-thumb {
-      background: var(--line);
+      background: #3F3F46;
       border-radius: 4px;
     }
     
     .filter-btn {
-      background: var(--cream);
-      border: 1px solid var(--line);
-      color: var(--text);
+      background: #ffffff;
+      border: 1px solid #EFDCD9;
+      color: #18181C;
       padding: 8px 18px;
       border-radius: 30px;
       font-size: 13px;
@@ -254,6 +256,7 @@
     
     /* Menu Content */
     .menu-content {
+      background: #18181C;
       padding: 30px;
       display: flex;
       flex-direction: column;
@@ -272,7 +275,7 @@
     }
     
     .category-section:hover {
-      box-shadow: 0 8px 24px rgba(124, 58, 76, 0.05);
+      box-shadow: 0 8px 24px rgba(255, 107, 0, 0.06);
       border-color: var(--gold-light);
     }
     
@@ -360,17 +363,20 @@
     
     /* Footer Section */
     .menu-footer {
-      background: var(--cream);
-      padding: 30px 20px;
-      border-top: 1px solid var(--line);
+      background: #18181C;
+      padding: 50px 20px 40px 20px;
+      border-top: 1px solid #2E2E32;
       text-align: center;
+      position: relative;
     }
     
     .footer-brand {
-      font-family: 'Playfair Display', serif;
-      font-size: 22px;
+      font-family: 'Marcellus SC', serif;
+      font-size: 24px;
       color: var(--rose-deep);
       font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
     }
     
     .footer-tagline {
@@ -379,70 +385,138 @@
       color: var(--gold);
       letter-spacing: 2px;
       font-weight: 600;
-      margin-top: 4px;
-      margin-bottom: 15px;
+      margin-top: 5px;
+      margin-bottom: 25px;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 10px;
       width: 100%;
-      max-width: 160px; /* shortened to align with brand title */
+      max-width: 160px;
       margin-left: auto;
       margin-right: auto;
     }
+    
     .footer-tagline::before,
     .footer-tagline::after {
       content: "";
       flex-grow: 1;
       height: 1.2px;
-      background: var(--gold);
+      background: linear-gradient(90deg, transparent, var(--gold) 50%, transparent);
     }
     
-    .contact-info {
+    .footer-contact-card {
+      max-width: 480px;
+      margin: 0 auto 30px auto;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 20px;
       font-size: 12px;
-      color: var(--muted);
+      color: #E4E4E7;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+      position: relative;
       line-height: 1.6;
-      margin-bottom: 20px;
+    }
+
+    .footer-contact-card strong {
+      color: var(--rose-deep);
+      font-family: 'Playfair Display', serif;
+      font-size: 14px;
+      display: block;
+      margin-bottom: 6px;
+      letter-spacing: 0.5px;
     }
     
+    .social-bar-container {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
+
     .social-bar {
-      background: var(--rose-deep);
-      color: #ffffff;
-      font-family: 'Playfair Display', serif;
-      font-size: 12px;
-      padding: 10px 20px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 10px 22px;
       border-radius: 30px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
       text-decoration: none;
-      box-shadow: 0 4px 12px rgba(124, 58, 76, 0.2);
-      transition: all 0.25s ease;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      border: none;
     }
     
-    .social-bar:hover {
-      background: var(--rose);
-      transform: translateY(-1.5px);
+    .social-bar.instagram {
+      background: linear-gradient(135deg, #7C3A4C 0%, #9B4F64 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 15px rgba(124, 58, 76, 0.2);
+    }
+    .social-bar.instagram:hover {
+      background: linear-gradient(135deg, #9B4F64 0%, #7C3A4C 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(124, 58, 76, 0.3);
     }
     
+    .social-bar.whatsapp {
+      background: #25D366;
+      color: #ffffff;
+      box-shadow: 0 4px 15px rgba(37, 211, 102, 0.2);
+    }
+    .social-bar.whatsapp:hover {
+      background: #20ba59;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.3);
+    }
+    
+    .social-bar.call {
+      background: var(--gold);
+      color: var(--rose-deep);
+      box-shadow: 0 4px 15px rgba(216, 162, 75, 0.2);
+    }
+    .social-bar.call:hover {
+      background: #c8933b;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(216, 162, 75, 0.3);
+    }
+    
+    .social-bar.pdf {
+      background: #ffffff;
+      color: var(--rose-deep);
+      border: 1.5px solid var(--rose);
+      box-shadow: 0 4px 15px rgba(124, 58, 76, 0.05);
+      cursor: pointer;
+    }
+    .social-bar.pdf:hover {
+      background: var(--rose-deep);
+      color: #ffffff;
+      border-color: var(--rose-deep);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(124, 58, 76, 0.15);
+    }
+
     .social-bar svg {
-      stroke: #ffffff;
+      stroke: currentColor;
     }
     
     .designer-credit {
-      font-size: 9.5px;
+      font-size: 10.5px;
       color: var(--rose-deep);
-      margin-top: 24px;
-      letter-spacing: 0.5px;
-      opacity: 0.8;
+      margin-top: 30px;
+      letter-spacing: 0.8px;
+      opacity: 0.85;
+      font-family: 'Poppins', sans-serif;
     }
     
     .designer-credit a {
       color: var(--rose-deep);
       text-decoration: none;
       transition: color 0.2s ease;
-      font-weight: 600;
+      font-weight: 700;
     }
     
     .designer-credit a:hover,
@@ -450,16 +524,23 @@
       color: var(--gold) !important;
     }
 
-    /* Maroon & White Duotone Filter (solid maroon theme with white outlines/highlights) */
-    .food-emoji, .filter-btn-emoji {
+    /* Duotone Filter for Food Emojis (maps to Orange and White highlights) */
+    .food-emoji {
       display: inline-block;
       filter: url(#maroon-duotone);
+      line-height: 1;
+      vertical-align: middle;
+    }
+
+    /* Category Pill Icons (default: charcoal, active/hover: white) */
+    .filter-btn-emoji {
+      display: inline-block;
+      filter: brightness(0) opacity(0.85);
       line-height: 1;
       vertical-align: middle;
       transition: filter 0.2s ease;
     }
     
-    /* Invert active/hovered filter pill emoji to white so it stands out on the maroon background */
     .filter-btn.active .filter-btn-emoji,
     .filter-btn:hover .filter-btn-emoji {
       filter: brightness(0) invert(1) !important;
@@ -468,6 +549,7 @@
     /* Bento Gallery Grid (True CSS Columns Masonry - full aspect ratios preserved) */
     .bento-gallery {
       display: none;
+      background: #18181C;
       padding: 30px;
       flex-direction: column;
       gap: 25px;
@@ -548,7 +630,7 @@
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%) rotate(-15deg);
-      color: rgba(124, 58, 76, 0.04);
+      color: rgba(96, 10, 24, 0.04);
       font-family: 'Playfair Display', serif;
       font-size: 52px;
       font-weight: 700;
@@ -660,7 +742,7 @@
 </head>
 <body>
 
-  <!-- SVG Duotone Filter mapping grayscale to solid maroon (#7C3A4C) and highlights to white -->
+  <!-- SVG Duotone Filter mapping grayscale to solid Bright Orange (#FF6B00) and highlights to white -->
   <svg xmlns="http://www.w3.org/2000/svg" style="display:none;">
     <filter id="maroon-duotone" color-interpolation-filters="sRGB">
       <feColorMatrix type="matrix" values="0.33 0.33 0.33 0 0
@@ -668,9 +750,9 @@
                                            0.33 0.33 0.33 0 0
                                            0    0    0    1 0" result="gray"/>
       <feComponentTransfer in="gray">
-        <feFuncR type="table" tableValues="0.486 0.486 0.486 0.95 1" />
-        <feFuncG type="table" tableValues="0.227 0.227 0.227 0.95 1" />
-        <feFuncB type="table" tableValues="0.298 0.298 0.298 0.95 1" />
+        <feFuncR type="table" tableValues="1.0 1.0 1.0 0.95 1" />
+        <feFuncG type="table" tableValues="0.420 0.420 0.420 0.95 1" />
+        <feFuncB type="table" tableValues="0.0 0.0 0.0 0.95 1" />
       </feComponentTransfer>
     </filter>
   </svg>
@@ -694,7 +776,7 @@
       <div class="filter-bar" id="filterBar">
         <button class="filter-btn active" data-filter="all">🌟 <span class="lbl-all">All Items</span></button>
       </div>
-      <div class="filter-bar" id="setupFilterBar" style="border-top: 1px solid var(--line); padding: 10px 20px;">
+      <div class="filter-bar" id="setupFilterBar" style="border-top: 1px solid #2E2E32; padding: 10px 20px;">
         <!-- Setup buttons loaded dynamically -->
       </div>
     </div>
@@ -713,13 +795,15 @@
     <footer class="menu-footer">
       <div class="footer-brand">Udaipur Caterers</div>
       <div class="footer-tagline">SWAAD KA WAADA</div>
-      <div class="contact-info">
-        <strong>Udaipur Caterers</strong><br>
-        Near Lake Pichola, Udaipur, Rajasthan<br>
-        Contact: +91 94140 XXXXX | Email: info@udaipurcaterers.com
+      
+      <div class="footer-contact-card">
+        <strong>Udaipur Caterers</strong>
+        📍 Near Lake Pichola, Udaipur, Rajasthan<br>
+        📞 Contact: +91 94140 XXXXX &bull; ✉️ Email: info@udaipurcaterers.com
       </div>
-      <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
-        <a href="https://instagram.com/udaipur_caterers" target="_blank" class="social-bar">
+      
+      <div class="social-bar-container">
+        <a href="https://instagram.com/udaipur_caterers" target="_blank" class="social-bar instagram">
           <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:middle;">
             <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
             <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
@@ -727,18 +811,26 @@
           </svg>
           <span>@udaipur_caterers</span>
         </a>
-        <a href="https://wa.me/9194140XXXXX" target="_blank" class="social-bar" style="background:#25D366; box-shadow:0 4px 12px rgba(37,211,102,0.2);">
+        <a href="https://wa.me/9194140XXXXX" target="_blank" class="social-bar whatsapp">
           <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:middle;">
             <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
           </svg>
           <span>Chat with Harshit</span>
         </a>
-        <a href="tel:+9194140XXXXX" class="social-bar" style="background:var(--gold); box-shadow:0 4px 12px rgba(216,162,75,0.2);">
+        <a href="tel:+9194140XXXXX" class="social-bar call">
           <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:middle;">
             <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
           </svg>
           <span>Call to Harshit</span>
         </a>
+        <button id="downloadPdfBtn" onclick="downloadMenuPdf()" class="social-bar pdf">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:middle;">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span id="pdfBtnText">Download PDF</span>
+        </button>
       </div>
       <div class="designer-credit">
         Design By: <a href="https://digi18studio.github.io/Portfolio/" target="_blank">Harshit Seth</a> &bull; <a href="https://www.instagram.com/digi18studio?igsh=MXdhd211b3BxanRsZQ==" target="_blank">Digi18 STUDIO</a>
@@ -773,7 +865,27 @@
       south: 'assets/Icons/icon_south-indian.svg',
       rajasthani: 'assets/Icons/icon_rajasthani.svg',
       liveSabji: 'assets/Icons/icon_main-course-live sabjiya.svg',
+      snacks: `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 20l16-16M9 4l2 2M14 9l2 2M6 14l2 2"/>
+        <circle cx="15" cy="9" r="2"/>
+        <circle cx="10" cy="14" r="2"/>
+      </svg>`,
       live: 'assets/Icons/icon_extra-counter-live.svg',
+      namkeen: `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9"/>
+        <circle cx="9" cy="10" r="1.2"/>
+        <circle cx="14" cy="9" r="1.2"/>
+        <circle cx="12" cy="14" r="1.2"/>
+      </svg>`,
+      raita: `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 11h16a8 8 0 0 1-16 0z"/>
+        <path d="M7 19h10"/>
+      </svg>`,
+      salad: `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 12h16a8 8 0 0 1-16 0z"/>
+        <path d="M8 12c0-3 2-5 4-5s4 2 4 5"/>
+        <path d="M6 12c1-2 3-3 4-3"/>
+      </svg>`,
       mithai: 'assets/Icons/icon_mithai.svg',
       drinks: 'assets/Icons/icon_mocktails.svg',
       mahilaSangeet: `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -900,7 +1012,11 @@
         south: "South Indian Corner",
         rajasthani: "Rajasthani Special",
         liveSabji: "Tawa Live Sabji",
+        snacks: "Snacks, Starters & Rolls",
         live: "Live Counter & Chaat",
+        namkeen: "Namkeen, Papad & Farsan",
+        raita: "Dahi, Raita & Chutney",
+        salad: "Salad Counter",
         mithai: "Mithai & Desserts",
         drinks: "Drinks & Mocktails",
         mahilaSangeet: "Sangeet Specials",
@@ -919,7 +1035,11 @@
         south: "साउथ इंडियन कॉर्नर",
         rajasthani: "राजस्थानी स्पेशल",
         liveSabji: "तवा लाइव सब्जी",
+        snacks: "स्नैक्स, स्टार्टर्स और रोल्स",
         live: "लाइव काउंटर और चाट",
+        namkeen: "नमकीन, पापड़ और फरसाण",
+        raita: "दही, रायता, चटनी और अचार",
+        salad: "सलाद काउंटर",
         mithai: "मिठाई और डेसर्ट",
         drinks: "ड्रिंक्स और मॉकटेल्स",
         mahilaSangeet: "महिला संगीत स्पेशल",
@@ -960,6 +1080,7 @@
     function renderMenu() {
       // 1. Update static labels
       document.getElementById('langToggle').innerHTML = state.lang === 'en' ? 'हिंदी' : 'English';
+      document.getElementById('pdfBtnText').innerHTML = state.lang === 'en' ? 'Download PDF' : 'डाउनलोड PDF';
       
       // 2. Render category filter bar buttons
       const filterBar = document.getElementById('filterBar');
@@ -1070,7 +1191,7 @@
               subGroup.className = 'subcategory-group';
               const subTitle = document.createElement('div');
               subTitle.className = 'subcategory-title';
-              subTitle.innerHTML = `<span>${group.sub}</span>`;
+              subTitle.innerHTML = `<span>${translateFoodItem(group.sub)}</span>`;
               subGroup.appendChild(subTitle);
               const grid = document.createElement('div');
               grid.className = 'items-grid';
@@ -1226,6 +1347,147 @@
         closeLightbox();
       }
     };
+
+    function renderPdfSingleItem(item) {
+      const name = item[0];
+      const emoji = item[1];
+      const translated = translateFoodItem(name);
+      return `
+        <div style="font-family:'Poppins', sans-serif; font-size:12.5px; color:#3A2A2E; border-bottom: 1px dashed #EFDCD9; padding: 6px 0; display:flex; align-items:center; gap:8px;">
+          <span style="font-size:14px; line-height:1; display:inline-block; vertical-align:middle;">${emoji}</span>
+          <span style="vertical-align:middle;">${translated}</span>
+        </div>
+      `;
+    }
+
+    function getPdfItemsHtml(items) {
+      let html = '<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px;">';
+      items.forEach(item => {
+        if (item.sub) {
+          const subTitle = state.lang === 'en' ? (window.FOOD_TRANSLATIONS[item.sub] || item.sub) : item.sub;
+          html += `</div>
+          <div style="font-family:'Playfair Display', serif; font-size: 13.5px; font-weight: 700; color:#D8A24B; margin-top: 14px; margin-bottom: 8px; border-bottom: 1.2px solid #EFDCD9; padding-bottom: 4px; text-transform: uppercase; letter-spacing: 0.5px; width: 100%;">
+            ${subTitle}
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px;">`;
+          item.items.forEach(subItem => {
+            html += renderPdfSingleItem(subItem);
+          });
+        } else {
+          html += renderPdfSingleItem(item);
+        }
+      });
+      html += '</div>';
+      return html;
+    }
+
+    function downloadMenuPdf() {
+      const btn = document.getElementById('downloadPdfBtn');
+      const originalHtml = btn.innerHTML;
+      btn.innerHTML = `⏳ ${state.lang === 'en' ? 'Generating...' : 'पीडीएफ बन रहा है...'}`;
+      btn.disabled = true;
+
+      if (typeof html2pdf === 'undefined') {
+        alert(state.lang === 'en' ? 'PDF generator is still loading. Please wait 5 seconds and try again.' : 'पीडीएफ मेकर लोड हो रहा है। कृपया 5 सेकंड रुकें और दोबारा प्रयास करें।');
+        btn.innerHTML = originalHtml;
+        btn.disabled = false;
+        return;
+      }
+
+      try {
+        const element = document.createElement('div');
+        element.style.padding = '35px';
+        element.style.background = '#FBF1E9';
+        element.style.color = '#3A2A2E';
+
+        let html = `
+          <div style="text-align: center; margin-bottom: 30px; border-bottom: 2px solid #D8A24B; padding-bottom: 20px; position: relative;">
+            <div style="background: #600A18; border: 2px solid #D8A24B; width: 75px; height: 75px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px auto; box-shadow: 0 4px 10px rgba(0,0,0,0.15);">
+              <span style="font-size: 36px; line-height: 1;">👨‍🍳</span>
+            </div>
+            <h1 style="font-family: 'Playfair Display', serif; font-size: 26px; color: #600A18; margin: 0; text-transform: uppercase; letter-spacing: 2px; font-weight: 800;">Udaipur Caterers</h1>
+            <div style="font-family: 'Poppins'; font-size: 9px; color: #901C2F; letter-spacing: 3px; font-weight: 600; margin-top: 5px;">SWAAD KA WAADA</div>
+          </div>
+        `;
+
+        html += `
+          <div style="margin-bottom: 35px; text-align: center; page-break-after: avoid;">
+            <div style="font-family: 'Playfair Display'; font-size: 14px; font-weight: 700; color: #600A18; margin-bottom: 14px; text-transform: uppercase; letter-spacing: 1px;">
+              ${state.lang === 'en' ? 'Select Category to Jump' : 'कैटेगरी पर जाने के लिए क्लिक करें'}
+            </div>
+            <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;">
+        `;
+        window.FOOD_CATEGORIES.forEach(cat => {
+          const title = txt(cat.key) || cat.title;
+          html += `
+            <a href="#pdf-cat-${cat.key}" style="text-decoration: none; font-family: 'Poppins', sans-serif; font-size: 11px; font-weight: 600; color: #600A18; background: #FFFFFF; border: 1px solid #EFDCD9; padding: 6px 14px; border-radius: 20px; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 2px 5px rgba(0,0,0,0.02);">
+              <span>${cat.icon}</span>
+              <span>${title}</span>
+            </a>
+          `;
+        });
+        html += `
+            </div>
+          </div>
+        `;
+
+        window.FOOD_CATEGORIES.forEach(cat => {
+          const title = txt(cat.key) || cat.title;
+          html += `
+            <div id="pdf-cat-${cat.key}" style="page-break-inside: avoid; margin-bottom: 30px; border: 1px solid #EFDCD9; border-radius: 12px; background: #FFFDFB; overflow: hidden; position: relative; padding: 20px; box-shadow: 0 4px 15px rgba(124,58,76,0.02);">
+              <div class="pdf-section-watermark" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-15deg); color: rgba(96, 10, 24, 0.035); font-family: 'Playfair Display', serif; font-size: 44px; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; white-space: nowrap; pointer-events: none; user-select: none; z-index: 1;">Udaipur Caterers</div>
+              
+              <div style="font-family: 'Playfair Display', serif; font-size: 15px; font-weight: 700; color: #FFFFFF; background: #600A18; margin: -20px -20px 15px -20px; padding: 12px 20px; display: flex; align-items: center; gap: 8px; position: relative; z-index: 2;">
+                <span>${cat.icon}</span>
+                <span>${title}</span>
+              </div>
+              
+              <div style="position: relative; z-index: 2;">
+                ${getPdfItemsHtml(cat.items)}
+              </div>
+            </div>
+          `;
+        });
+
+        html += `
+          <div style="text-align: center; margin-top: 40px; padding-top: 25px; border-top: 1px dashed #EFDCD9; page-break-inside: avoid;">
+            <p style="font-family: 'Playfair Display'; font-size: 13.5px; font-weight: 700; color: #600A18; margin: 0 0 10px 0;">
+              ${state.lang === 'en' ? 'Thank you for choosing Udaipur Caterers.' : 'उदयपुर कैटरर्स को चुनने के लिए धन्यवाद।'}
+            </p>
+            <div style="font-family: 'Playfair Display'; font-size: 16px; font-weight: 800; color: #D8A24B; letter-spacing: 1.5px; text-transform: uppercase;">Udaipur Caterers</div>
+            <div style="font-family: 'Poppins'; font-size: 8px; color: #93807E; margin-top: 18px; letter-spacing: 0.5px;">
+              Design by: Harshit Seth &bull; Digi18Studio
+            </div>
+          </div>
+        `;
+
+        element.innerHTML = html;
+
+        const opt = {
+          margin:       10,
+          filename:     `Udaipur_Caterers_Menu_${state.lang}.pdf`,
+          image:        { type: 'jpeg', quality: 0.98 },
+          html2canvas:  { scale: 2 },
+          jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
+        };
+
+        html2pdf().set(opt).from(element).save().then(() => {
+          btn.innerHTML = originalHtml;
+          btn.disabled = false;
+        }).catch(err => {
+          console.error("html2pdf catch error:", err);
+          alert("Error: " + err.message);
+          btn.innerHTML = originalHtml;
+          btn.disabled = false;
+        });
+
+      } catch (err) {
+        console.error("downloadMenuPdf try error:", err);
+        alert("Error: " + err.message);
+        btn.innerHTML = originalHtml;
+        btn.disabled = false;
+      }
+    }
 
     document.getElementById('langToggle').onclick = () => {
       state.lang = state.lang === 'en' ? 'hi' : 'en';

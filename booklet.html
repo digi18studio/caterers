@@ -15,17 +15,17 @@
 
 <style>
   :root{
-    --rose:#B85C74;
-    --rose-deep:#7C3A4C;
+    --rose:#FF9F43;
+    --rose-deep:#FF6B00;
     --gold:#D8A24B;
     --gold-light:#EFCB8B;
-    --cream:#FBF1E9;
-    --ivory:#FFFDFB;
-    --pinklight:#F5D3D9;
-    --ink:#3A2A2E;
-    --muted:#93807E;
+    --cream:#18181C;
+    --ivory:#FFFFFF;
+    --pinklight:#3A2A2E;
+    --ink:#18181C;
+    --muted:#52525B;
     --line:#EFDCD9;
-    --shadow: 0 10px 30px rgba(124,58,76,0.12);
+    --shadow: 0 10px 30px rgba(255,107,0,0.12);
     --radius:16px;
     --radius-sm:10px;
     --ok:#4C7A54;
@@ -63,7 +63,7 @@
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%) rotate(-15deg);
-    color: rgba(124, 58, 76, 0.04) !important;
+    color: rgba(255, 107, 0, 0.04) !important;
     font-family: 'Playfair Display', serif;
     font-size: 52px;
     font-weight: 700;
@@ -99,18 +99,17 @@
     background-image:url('assets/royal_buffet_setup.png');
     background-size:cover;background-position:center;
     background-color:#7C3A4C;
-    filter: brightness(0.6);
+    filter: brightness(0.6) grayscale(1);
   }
   .splash-overlay{
     position:absolute;inset:0;
-    background: linear-gradient(180deg, rgba(124,58,76,.55) 0%, rgba(80,30,42,.75) 55%, rgba(60,20,30,.88) 100%);
+    background: linear-gradient(180deg, rgba(255,255,255,0.45) 0%, rgba(255,255,255,0.65) 55%, rgba(255,255,255,0.85) 100%);
   }
   .glass-box{
     position:relative;z-index:2;
     display:flex;align-items:center;justify-content:center;flex-direction:column;
-    background:rgba(124,58,76,.25);
-    border:1px solid rgba(239,203,139,.4);
-    -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+    background:linear-gradient(45deg, #18181C 0%, #2A2A32 100%);
+    border:1px solid rgba(255,107,0,0.35);
     border-radius:28px;
     padding:44px 40px;
     margin:20px;
@@ -119,7 +118,7 @@
     text-align:center;
   }
   .heart{
-    position:absolute;top:-40px;color:#FCE1E7;
+    position:absolute;top:-40px;color:#FF5A79;
     animation: fall linear infinite;
     z-index: 1;
     pointer-events: none;
@@ -159,16 +158,16 @@
     100% { transform: rotate(360deg); }
   }
   #splash h1{
-    color:var(--ivory);font-size:40px;margin:0 0 6px;letter-spacing:1px;font-weight:700;
+    color:var(--rose-deep);font-size:40px;margin:0 0 6px;letter-spacing:1px;font-weight:700;
     font-family: 'Playfair Display', serif;
     opacity:0; animation: riseIn 1s ease forwards .3s;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+    text-shadow: none;
     white-space: nowrap;
   }
   .splash-tagline{
     font-family: 'Poppins', sans-serif;
     font-size: 11px;
-    color: var(--gold-light);
+    color: var(--rose);
     letter-spacing: 2px;
     text-transform: uppercase;
     font-weight: 600;
@@ -181,7 +180,7 @@
     opacity:0; animation: riseIn 1s ease forwards .6s;
   }
   .splash-tagline::before, .splash-tagline::after{
-    content:"";flex-grow:1;height:1px;background:var(--gold-light);min-width:15px;
+    content:"";flex-grow:1;height:1px;background:var(--rose);min-width:15px;
   }
   @keyframes riseIn{ from{opacity:0; transform:translateY(14px);} to{opacity:1; transform:translateY(0);} }
   #splash button{
@@ -344,7 +343,7 @@
   }
   .client-preview-col {
     width: 38%;
-    background: linear-gradient(135deg, var(--rose-deep) 0%, #501E2A 100%);
+    background: linear-gradient(135deg, var(--rose-deep) 0%, #18181C 100%);
     padding: 36px 30px;
     color: var(--ivory);
     display: flex;
@@ -645,7 +644,7 @@
     max-height: 0;
     overflow: hidden;
     transition: max-height .4s cubic-bezier(0.4, 0, 0.2, 1);
-    background: var(--cream);
+    background: #ffffff;
   }
   .cat.open .cat-body {
     max-height: 2500px;
@@ -655,6 +654,10 @@
     grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
     gap: 12px;
     padding: 16px 20px 20px;
+    background: #ffffff;
+  }
+  .add-more-row {
+    background: #ffffff;
   }
   .item-card {
     background: #fff;
@@ -671,9 +674,12 @@
     justify-content: center;
     min-height: 44px;
   }
-  .item-card:hover {
-    border-color: var(--rose);
-    background: rgba(184, 92, 116, 0.02);
+  .item-card:not(.sel):hover {
+    border-color: #18181C;
+    background: #18181C;
+  }
+  .item-card:not(.sel):hover .item-name {
+    color: #ffffff;
   }
   .item-card.sel {
     border-color: var(--rose-deep);
@@ -790,10 +796,11 @@
   .svc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;}
   .svc-card{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:16px 10px;text-align:center;cursor:pointer;position:relative;transition:.18s;}
   .svc-card:hover{border-color:var(--gold-light);}
-  .svc-card.sel{border-color:var(--rose);background:var(--pinklight);}
+  .svc-card.sel{border-color:var(--rose-deep);background:var(--rose-deep);color:#ffffff;}
+  .svc-card.sel .svc-name{color:#ffffff;}
   .svc-emoji{font-size:28px;display:block;margin-bottom:8px;}
   .svc-name{font-size:12px;}
-  .svc-card .stamp2{position:absolute;top:6px;right:6px;width:16px;height:16px;border-radius:50%;background:var(--rose);display:none;align-items:center;justify-content:center;color:#fff;font-size:10px;}
+  .svc-card .stamp2{position:absolute;top:6px;right:6px;width:16px;height:16px;border-radius:50%;background:var(--gold);display:none;align-items:center;justify-content:center;color:#fff;font-size:10px;}
   .svc-card.sel .stamp2{display:flex;}
 
   /* summary */
@@ -804,9 +811,9 @@
   .sum-cat{margin-bottom:10px;}
   .sum-cat .lbl{font-size:12px;color:var(--gold);font-weight:600;letter-spacing:.3px;text-transform:uppercase;margin-bottom:4px;}
   .sum-tags{display:flex;flex-wrap:wrap;gap:6px;}
-  .tag{background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:4px 8px 4px 11px;font-size:12px;display:inline-flex;align-items:center;gap:6px;}
-  .tag .tag-x{cursor:pointer;color:var(--pending);font-weight:600;border-radius:50%;width:16px;height:16px;display:flex;align-items:center;justify-content:center;background:#fff;}
-  .tag .tag-x:hover{background:var(--pending);color:#fff;}
+  .tag{background:var(--rose-deep);border:1px solid var(--rose-deep);border-radius:14px;padding:4px 8px 4px 11px;font-size:12px;display:inline-flex;align-items:center;gap:6px;color:#ffffff;}
+  .tag .tag-x{cursor:pointer;color:var(--rose-deep);font-weight:600;border-radius:50%;width:16px;height:16px;display:flex;align-items:center;justify-content:center;background:#fff;}
+  .tag .tag-x:hover{background:#fff;color:var(--rose-deep);opacity:0.9;}
   .empty-note{font-size:12.5px;color:var(--muted);font-style:italic;}
 
   .top-summary-card{
@@ -830,10 +837,10 @@
   .badge.ok{background:#E7F1E5;color:var(--ok);}
   .badge.pending{background:#FBE7E1;color:var(--pending);}
   .wishes-box{
-    background:var(--pinklight);border-radius:var(--radius);padding:24px 28px;text-align:center;margin-bottom:26px;
+    background:#1E1E22;border:1px solid rgba(255,255,255,0.08);border-radius:var(--radius);padding:24px 28px;text-align:center;margin-bottom:26px;
   }
   .wishes-box .wtitle{font-family:'Playfair Display',serif;font-weight:700;font-size:25px;color:var(--rose-deep);margin:0 0 8px;}
-  .wishes-box p{margin:0;font-size:14px;color:var(--ink);}
+  .wishes-box p{margin:0;font-size:14px;color:#ffffff;}
   .contact-block{text-align:center;margin-bottom:10px;}
   .contact-block .cn{font-family:'Playfair Display',serif;font-weight:700;font-size:22px;color:var(--rose-deep);margin:0 0 4px;}
   .contact-block .ca{font-size:12.5px;color:var(--muted);margin:0 0 16px;}
@@ -941,7 +948,7 @@
   <div class="hearts"></div>
   <div class="glass-box">
     <div class="splash-ring">
-      <div class="splash-mark" style="background: #7C3A4C; border: 1.5px solid var(--rose); width: 80px; height: 80px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 15px rgba(0,0,0,0.2);">
+      <div class="splash-mark" style="background: var(--rose-deep); border: 1.5px solid var(--rose); width: 80px; height: 80px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 15px rgba(0,0,0,0.2);">
         <img src="assets/Logo/chef-svgrepo-color.svg" alt="Chef Logo" style="width: 52px; height: 52px;">
       </div>
     </div>
@@ -954,7 +961,7 @@
 <div id="app">
   <header class="topbar">
     <div class="brand">
-      <div class="mark" style="background: #7C3A4C; border: 1.5px solid var(--rose);">
+      <div class="mark" style="background: var(--rose-deep); border: 1.5px solid var(--rose);">
         <img src="assets/Logo/chef-svgrepo-color.svg" alt="Chef Logo" style="width: 32px; height: 32px;">
       </div>
       <div>
@@ -1081,17 +1088,37 @@ const CATEGORY_SVGS = {
     <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/>
     <path d="M6 1v3M10 1v3M14 1v3"/>
   </svg>`,
-  soup: '/assets/Icons/icon_soup.svg',
-  sabji: '/assets/Icons/icon_main-course-sabji.svg',
-  roti: '/assets/Icons/icon_roti.svg',
-  pulav: '/assets/Icons/icon_pulav.svg',
-  punjabi: '/assets/Icons/icon_punjabi.svg',
-  south: '/assets/Icons/icon_south-indian.svg',
-  rajasthani: '/assets/Icons/icon_rajasthani.svg',
-  liveSabji: '/assets/Icons/icon_main-course-live sabjiya.svg',
-  live: '/assets/Icons/icon_extra-counter-live.svg',
-  mithai: '/assets/Icons/icon_mithai.svg',
-  drinks: '/assets/Icons/icon_mocktails.svg',
+  soup: 'assets/Icons/icon_soup.svg',
+  sabji: 'assets/Icons/icon_main-course-sabji.svg',
+  roti: 'assets/Icons/icon_roti.svg',
+  pulav: 'assets/Icons/icon_pulav.svg',
+  punjabi: 'assets/Icons/icon_punjabi.svg',
+  south: 'assets/Icons/icon_south-indian.svg',
+  rajasthani: 'assets/Icons/icon_rajasthani.svg',
+  liveSabji: 'assets/Icons/icon_main-course-live sabjiya.svg',
+  snacks: `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 20l16-16M9 4l2 2M14 9l2 2M6 14l2 2"/>
+    <circle cx="15" cy="9" r="2"/>
+    <circle cx="10" cy="14" r="2"/>
+  </svg>`,
+  live: 'assets/Icons/icon_extra-counter-live.svg',
+  namkeen: `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="9"/>
+    <circle cx="9" cy="10" r="1.2"/>
+    <circle cx="14" cy="9" r="1.2"/>
+    <circle cx="12" cy="14" r="1.2"/>
+  </svg>`,
+  raita: `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 11h16a8 8 0 0 1-16 0z"/>
+    <path d="M7 19h10"/>
+  </svg>`,
+  salad: `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 12h16a8 8 0 0 1-16 0z"/>
+    <path d="M8 12c0-3 2-5 4-5s4 2 4 5"/>
+    <path d="M6 12c1-2 3-3 4-3"/>
+  </svg>`,
+  mithai: 'assets/Icons/icon_mithai.svg',
+  drinks: 'assets/Icons/icon_mocktails.svg',
   mahilaSangeet: `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
     <path d="M9 18V5l12-2v13"/>
     <circle cx="6" cy="18" r="3"/>
@@ -1102,27 +1129,31 @@ const CATEGORY_SVGS = {
     <path d="M8 5v3M12 4v4M16 5v3"/>
     <circle cx="12" cy="13" r="1.5"/>
   </svg>`,
-  paan: '/assets/Icons/icon_paan.svg',
-  fruits: '/assets/Icons/icon_fruit.svg'
+  paan: 'assets/Icons/icon_paan.svg',
+  fruits: 'assets/Icons/icon_fruit.svg'
 };
 
 const CATEGORY_COVERS = {
-  breakfast: '/assets/header_nashta.jpg',
-  soup: '/assets/header_soup.jpg',
-  sabji: '/assets/header_main course-sabji.png',
-  roti: '/assets/header_roti.jpg',
-  pulav: '/assets/header_rice.jpg',
-  punjabi: '/assets/header_punjabi.jpg',
-  south: '/assets/header_south_indian.jpg',
-  rajasthani: '/assets/header_rajasthani.jpg',
-  liveSabji: '/assets/header_live sabji.jpg',
-  live: '/assets/header_chinese.jpg',
-  mithai: '/assets/header_mithai.jpg',
-  drinks: '/assets/header_cocktail.jpg',
-  mahilaSangeet: '/assets/royal_buffet_setup.png',
-  funcSpecial: '/assets/header_function special.jpg',
-  paan: '/assets/header_mukhwas.jpg',
-  fruits: '/assets/header_fruits.jpg'
+  breakfast: 'assets/header_nashta.jpg',
+  soup: 'assets/header_soup.jpg',
+  sabji: 'assets/header_main course-sabji.png',
+  roti: 'assets/header_roti.jpg',
+  pulav: 'assets/header_rice.jpg',
+  punjabi: 'assets/header_punjabi.jpg',
+  south: 'assets/header_south_indian.jpg',
+  rajasthani: 'assets/header_rajasthani.jpg',
+  liveSabji: 'assets/header_live sabji.jpg',
+  snacks: 'assets/header_punjabi.jpg',
+  live: 'assets/header_chinese.jpg',
+  namkeen: 'assets/header_namkeen.jpg',
+  raita: 'assets/header_main course-sabji.png',
+  salad: 'assets/header_fruits.jpg',
+  mithai: 'assets/header_mithai.jpg',
+  drinks: 'assets/header_cocktail.jpg',
+  mahilaSangeet: 'assets/royal_buffet_setup.png',
+  funcSpecial: 'assets/header_function special.jpg',
+  paan: 'assets/header_mukhwas.jpg',
+  fruits: 'assets/header_fruits.jpg'
 };
 
 const DEFAULT_SVG = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1166,9 +1197,10 @@ const CATERER_INFO = {
 
 /* ---------------- state ---------------- */
 let state = {
-  client:{ eventType:'wedding', family:'', bride:'', groom:'', host:'', guests:'', startDate:'', address:'', days:'3' },
+  client:{ eventType:'wedding', family:'', bride:'', groom:'', host:'', guests:'', startDate:'', address:'', days:'3', eventName:'' },
   functions:[],
   services: new Set(),
+  selectedServices: { food: true, setup: true, additional: true },
   step:0,
   lang:'en'
 };
@@ -1192,6 +1224,8 @@ const LANG_TEXTS = {
     step2_date: "Event Start Date",
     step2_address: "Event Address",
     step2_address_ph: "Enter full address of the event",
+    step2_event_name: "Event / Function Name",
+    step2_event_name_ph: "e.g. Retirement Party, Kitty Party",
     step2_duration: "Event Duration (in Days)",
     step2_days: "days",
     step3_title: "Functions & Dates",
@@ -1240,7 +1274,11 @@ const LANG_TEXTS = {
     cat_south: "Main Course — South Indian",
     cat_rajasthani: "Main Course — Rajasthani Corner",
     cat_liveSabji: "Main Course — Live Sabzi",
-    cat_live: "Live Counter (Chinese/Chaat)",
+    cat_snacks: "Snacks, Starters & Rolls",
+    cat_live: "Live Counter (Chinese/Italian/Chaat)",
+    cat_namkeen: "Namkeen, Papad & Farsan",
+    cat_raita: "Dahi, Raita, Chutney & Pickle",
+    cat_salad: "Salad Counter",
     cat_mithai: "Mithai & Desserts",
     cat_drinks: "Drinks & Mocktails",
     cat_mahilaSangeet: "Mahila Sangeet Special",
@@ -1321,6 +1359,8 @@ const LANG_TEXTS = {
     step2_date: "कार्यक्रम प्रारंभ तिथि",
     step2_address: "कार्यक्रम का पता",
     step2_address_ph: "कार्यक्रम का पूरा पता दर्ज करें",
+    step2_event_name: "फंक्शन / कार्यक्रम का नाम",
+    step2_event_name_ph: "जैसे: रिटायरमेंट पार्टी, किटी पार्टी",
     step2_duration: "कार्यक्रम की कुल अवधि",
     step2_days: "दिन",
     step3_title: "कार्यक्रम और तिथियां (Functions & Dates)",
@@ -1369,7 +1409,11 @@ const LANG_TEXTS = {
     cat_south: "मेन कोर्स — साउथ इंडियन",
     cat_rajasthani: "मेन कोर्स — राजस्थानी कॉर्नर",
     cat_liveSabji: "मेन कोर्स — लाइव सब्जियां",
-    cat_live: "लाइव काउंटर (चाऊमीन/चाट)",
+    cat_snacks: "स्नैक्स, स्टार्टर्स, टिक्का व रोल्स",
+    cat_live: "लाइव काउंटर (चाट/चाइनीज/इटैलियन)",
+    cat_namkeen: "नमकीन, पापड़ और फरसाण",
+    cat_raita: "दही, रायता, चटनी और अचार",
+    cat_salad: "सलाद काउंटर",
     cat_mithai: "मिठाई और डेसर्ट",
     cat_drinks: "ड्रिंक्स और मॉकटेल्स",
     cat_mahilaSangeet: "महिला संगीत स्पेशल",
@@ -1444,6 +1488,7 @@ function translateFuncName(name) {
 }
 
 function translateSubName(subName) {
+  if (FOOD_TRANSLATIONS[subName]) return translateFoodItem(subName);
   if (subName.includes('पनीर')) return txt('sub_paneer_special') || subName;
   if (subName.includes('अन्य')) return txt('sub_other_sabziya') || subName;
   if (subName.includes('पूड़ी')) return txt('sub_puri_special') || subName;
@@ -1473,7 +1518,7 @@ function resetFunctionsForEvent(key){
 }
 resetFunctionsForEvent('wedding');
 
-const STEP_LABELS = ['Event Type','Client Details','Functions & Dates','Menu Selection','Additional Services','Final Summary','Thank You'];
+const STEP_LABELS = ['Event Type','Client Details','Functions & Dates','Select Services','Menu Selection','Theme & Services','Summary','Generate PDF'];
 
 function renderDots(){
   const el=document.getElementById('stepDots');
@@ -1503,9 +1548,10 @@ function render(){
   if(state.step===0) area.innerHTML = stepEvent();
   else if(state.step===1) area.innerHTML = stepClient();
   else if(state.step===2) area.innerHTML = stepFunctions();
-  else if(state.step===3) area.innerHTML = stepMenu();
-  else if(state.step===4) area.innerHTML = stepServices();
-  else if(state.step===5) area.innerHTML = stepSummary();
+  else if(state.step===3) area.innerHTML = stepChooseServices();
+  else if(state.step===4) area.innerHTML = stepMenu();
+  else if(state.step===5) area.innerHTML = stepServices();
+  else if(state.step===6) area.innerHTML = stepSummary();
   else area.innerHTML = stepThankYou();
   attachHandlers();
 }
@@ -1532,15 +1578,26 @@ function stepEvent(){
 /* ---------------- STEP 1: client details ---------------- */
 function stepClient(){
   const isWedding = state.client.eventType==='wedding';
+  const isOther = state.client.eventType==='other';
   const days=[1,2,3,4,5,6,7,8,9,10].map(d=>`
     <div class="day-pill ${String(state.client.days)===String(d)?'sel':''}" data-day="${d}">${d} ${txt('step2_days')}</div>`).join('');
-  const nameFields = isWedding ? `
+  let nameFields = '';
+  if (isWedding) {
+    nameFields = `
       <label class="field"><span>${txt('step2_bride')}</span>
-        <input type="text" id="c_bride" value="${state.client.bride}" placeholder="${txt('step2_bride_ph')}"></label>
+        <input type="text" id="c_bride" value="${state.client.bride || ''}" placeholder="${txt('step2_bride_ph')}"></label>
       <label class="field"><span>${txt('step2_groom')}</span>
-        <input type="text" id="c_groom" value="${state.client.groom}" placeholder="${txt('step2_groom_ph')}"></label>` : `
+        <input type="text" id="c_groom" value="${state.client.groom || ''}" placeholder="${txt('step2_groom_ph')}"></label>`;
+  } else {
+    nameFields = `
       <label class="field"><span>${txt('step2_host')}</span>
-        <input type="text" id="c_host" value="${state.client.host}" placeholder="${txt('step2_host_ph')}"></label>`;
+        <input type="text" id="c_host" value="${state.client.host || ''}" placeholder="${txt('step2_host_ph')}"></label>`;
+    if (isOther) {
+      nameFields += `
+        <label class="field"><span>${txt('step2_event_name')}</span>
+          <input type="text" id="c_event_name" value="${state.client.eventName || ''}" placeholder="${txt('step2_event_name_ph')}"></label>`;
+    }
+  }
   return `
   <div class="client-split">
     <!-- Live Cover Booklet Preview on Left -->
@@ -1548,7 +1605,7 @@ function stepClient(){
       <div>
         <span class="preview-eyebrow" style="font-family:'Marcellus SC',serif; color:var(--gold-light); font-size:11px; letter-spacing:2px; text-transform:uppercase;">Live Cover Preview</span>
         <div class="preview-logo-row" style="display:flex; align-items:center; gap:8px; margin-top:20px; margin-bottom:40px;">
-          <div style="background:#7C3A4C; border:1px solid var(--rose); width:28px; height:28px; border-radius:50%; display:flex; align-items:center; justify-content:center; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+          <div style="background:var(--rose-deep); border:1px solid var(--rose); width:28px; height:28px; border-radius:50%; display:flex; align-items:center; justify-content:center; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
             <img src="assets/Logo/chef-svgrepo-color.svg" style="width:20px; height:20px;">
           </div>
           <span style="font-family:'Playfair Display',serif; font-weight:700; font-size:16px; letter-spacing:0.5px; color:#fff;">Udaipur Caterers</span>
@@ -1674,7 +1731,57 @@ function stepFunctions(){
   </div>`;
 }
 
-/* ---------------- STEP 3: menu builder ---------------- */
+/* ---------------- STEP 3: Choose Services (Option Cards) ---------------- */
+function stepChooseServices() {
+  const isHi = state.lang === 'hi';
+  
+  if (!state.selectedServices) {
+    state.selectedServices = { food: true, setup: true, additional: true };
+  }
+  
+  return `
+  <div class="panel animate-panel">
+    <span class="eyebrow">${state.lang === 'en' ? 'Step 4' : 'चरण 4'}</span>
+    <h2>${isHi ? 'सेवाएं चुनें (Select Services)' : 'Select Services Needed'}</h2>
+    <p class="sub">${isHi ? 'कृपया चुनें कि आप अपने इवेंट के लिए कौन-कौन सी सेवाएं देखना चाहते हैं।' : 'Please choose the services you wish to include in your proposal.'}</p>
+    
+    <div class="svc-grid" style="grid-template-columns: 1fr; gap: 16px; max-width: 500px; margin: 24px auto;">
+      <div class="svc-card ${state.selectedServices.food ? 'sel' : ''}" data-choicesvc="food" style="display: flex; align-items: center; justify-content: flex-start; text-align: left; gap: 16px; padding: 20px;">
+        <span class="stamp2">✓</span>
+        <span style="font-size: 32px;">🍽️</span>
+        <div>
+          <b style="font-size: 15px; display: block;">${isHi ? 'भोजन एवं कैटरिंग (Catering & Food)' : 'Catering & Food Service'}</b>
+          <span style="font-size: 12px; color: var(--muted); display: block; margin-top: 4px;">${isHi ? 'स्नैक्स, स्टार्टर्स, स्वीट्स, मेन कोर्स आदि व्यंजनों का चयन करें।' : 'Select starters, main course, desserts and food items.'}</span>
+        </div>
+      </div>
+      
+      <div class="svc-card ${state.selectedServices.setup ? 'sel' : ''}" data-choicesvc="setup" style="display: flex; align-items: center; justify-content: flex-start; text-align: left; gap: 16px; padding: 20px;">
+        <span class="stamp2">✓</span>
+        <span style="font-size: 32px;">🎪</span>
+        <div>
+          <b style="font-size: 15px; display: block;">${isHi ? 'सेटअप एवं थीम (Theme Setup)' : 'Theme Setup Service'}</b>
+          <span style="font-size: 12px; color: var(--muted); display: block; margin-top: 4px;">${isHi ? 'शाही बफे काउंटर्स, लाइटिंग और बैठने की थीम व्यवस्था चुनें।' : 'Choose theme setups, buffet layouts, and wedding setups.'}</span>
+        </div>
+      </div>
+      
+      <div class="svc-card ${state.selectedServices.additional ? 'sel' : ''}" data-choicesvc="additional" style="display: flex; align-items: center; justify-content: flex-start; text-align: left; gap: 16px; padding: 20px;">
+        <span class="stamp2">✓</span>
+        <span style="font-size: 32px;">💼</span>
+        <div>
+          <b style="font-size: 15px; display: block;">${isHi ? 'अन्य कार्यक्रम सेवाएं (Other Services)' : 'Other Event Services'}</b>
+          <span style="font-size: 12px; color: var(--muted); display: block; margin-top: 4px;">${isHi ? 'वेटर्स, फोटोग्राफी, साउंड, टेंट, डेकोरेशन, पंडित जी बुकिंग आदि।' : 'Book waiters, tent, decoration, photography, sound, ritual pandit.'}</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="actions" style="margin-top: 32px;">
+      <button class="btn ghost" id="backToChoose2">${txt('btn_back')}</button>
+      <div class="right"><button class="btn" id="toChooseStep4">${txt('btn_next')}</button></div>
+    </div>
+  </div>`;
+}
+
+/* ---------------- STEP 4: menu builder ---------------- */
 function countSel(func){ return Object.values(func.selections).reduce((s,set)=>s+set.size,0); }
 function categoriesForFunc(func){
   const nameLc = func.name.toLowerCase();
@@ -1725,7 +1832,7 @@ function stepMenu(){
                 <span class="sub-chev">▾</span>
               </div>
             </div>
-            <div class="sub-cat-body" style="max-height: ${isOpen ? '2000px' : '0px'}; overflow:hidden; transition:max-height .3s ease; background:#fff;">
+            <div class="sub-cat-body" style="max-height: ${isOpen ? '10000px' : '0px'}; overflow:hidden; transition:max-height .3s ease; background:#fff;">
               <div class="item-grid">
                 ${subItemsHtml}
               </div>
@@ -1781,7 +1888,7 @@ function stepMenu(){
 
   return `
   <div class="panel">
-    <span class="eyebrow">${state.lang === 'en' ? 'Step 4' : 'चरण 4'}</span>
+    <span class="eyebrow">${state.lang === 'en' ? 'Step 5' : 'चरण 5'}</span>
     <h2>${txt('step4_title')}</h2>
     <p class="sub">${txt('step4_sub')}</p>
     <div class="func-tabs">${tabs}</div>
@@ -1791,8 +1898,8 @@ function stepMenu(){
     </div>
     ${cats}
     <div class="actions">
-      <button class="btn ghost" id="backTo2">${txt('btn_back')}</button>
-      <div class="right"><button class="btn" id="toStep4">${txt('btn_next')}</button></div>
+      <button class="btn ghost" id="backToChooseServicesBtn">${txt('btn_back')}</button>
+      <div class="right"><button class="btn" id="toServicesBtn">${txt('btn_next')}</button></div>
     </div>
   </div>`;
 }
@@ -1833,14 +1940,14 @@ function stepServices(){
 
   return `
   <div class="panel">
-    <span class="eyebrow">${state.lang === 'en' ? 'Step 5' : 'चरण 5'}</span>
+    <span class="eyebrow">${state.lang === 'en' ? 'Step 6' : 'चरण 6'}</span>
     <h2>${txt('step5_title')}</h2>
     <p class="sub">${txt('step5_sub')}</p>
     ${setupBlocks}
     ${otherBlocks}
     <div class="actions">
-      <button class="btn ghost" id="backTo3">${txt('btn_back')}</button>
-      <div class="right"><button class="btn" id="toStep5">${txt('btn_next')}</button></div>
+      <button class="btn ghost" id="backToMenuOrChooseBtn">${txt('btn_back')}</button>
+      <div class="right"><button class="btn" id="toSummaryBtn">${txt('btn_next')}</button></div>
     </div>
   </div>`;
 }
@@ -1899,7 +2006,7 @@ function stepSummary(){
 
   return `
   <div class="panel">
-    <span class="eyebrow">${state.lang === 'en' ? 'Step 6' : 'चरण 6'}</span>
+    <span class="eyebrow">${state.lang === 'en' ? 'Step 7' : 'चरण 7'}</span>
     <h2>${txt('step6_title')}</h2>
     <p class="sub">${txt('step6_sub')}</p>
 
@@ -1919,8 +2026,8 @@ function stepSummary(){
     </div>
 
     <div class="final-actions">
-      <button class="btn ghost" id="backTo4">${txt('step6_btn_edit')}</button>
-      <button class="btn gold" id="toStep6">${txt('step6_btn_next')}</button>
+      <button class="btn ghost" id="backToServicesOrMenuOrChooseBtn">${txt('step6_btn_edit')}</button>
+      <button class="btn gold" id="toThankYouBtn">${txt('step6_btn_next')}</button>
     </div>
   </div>`;
 }
@@ -1958,7 +2065,7 @@ function stepThankYou(){
 
   return `
   <div class="panel">
-    <span class="eyebrow">${state.lang === 'en' ? 'Step 7' : 'चरण 7'}</span>
+    <span class="eyebrow">${state.lang === 'en' ? 'Step 8' : 'चरण 8'}</span>
     <div class="ty-hero">
       <h2>${txt('step7_title')}</h2>
       <p>${txt('step7_sub')}</p>
@@ -1981,7 +2088,7 @@ function stepThankYou(){
     </div>
 
     <div class="final-actions">
-      <button class="btn ghost" id="backTo5">${txt('step7_btn_back')}</button>
+      <button class="btn ghost" id="backToSummaryBtn">${txt('step7_btn_back')}</button>
       <button class="btn gold" id="downloadPdf">${txt('step7_btn_pdf')}</button>
     </div>
   </div>`;
@@ -1997,6 +2104,8 @@ function updateLivePreview(){
   const ad = document.getElementById('c_address')?.value || '';
   const daysSel = state.client.days || 3;
   const isWedding = state.client.eventType === 'wedding';
+  const isOther = state.client.eventType === 'other';
+  const evName = isOther ? (document.getElementById('c_event_name')?.value || '') : '';
   const lang = state.lang;
   
   // Update state.client so it is preserved:
@@ -2007,6 +2116,9 @@ function updateLivePreview(){
     state.client.groom = gr;
   } else {
     state.client.host = h;
+    if(isOther) {
+      state.client.eventName = evName;
+    }
   }
   state.client.startDate = d;
   state.client.address = ad;
@@ -2016,6 +2128,8 @@ function updateLivePreview(){
   if(titleEl) {
     if(isWedding) {
       titleEl.textContent = lang === 'en' ? 'Wedding Catering Proposal' : 'विवाह कैटरिंग प्रस्ताव';
+    } else if(isOther && evName) {
+      titleEl.textContent = evName + (lang === 'en' ? ' Proposal' : ' प्रस्ताव');
     } else {
       titleEl.textContent = lang === 'en' ? 'Catering Service Proposal' : 'कैटरिंग सर्विस प्रस्ताव';
     }
@@ -2077,6 +2191,8 @@ function attachHandlers(){
     if(groomIn) groomIn.oninput = updateLivePreview;
     const hostIn = document.getElementById('c_host');
     if(hostIn) hostIn.oninput = updateLivePreview;
+    const evNameIn = document.getElementById('c_event_name');
+    if(evNameIn) evNameIn.oninput = updateLivePreview;
     const dateIn = document.getElementById('c_date');
     if(dateIn) dateIn.onchange = updateLivePreview;
     const addressIn = document.getElementById('c_address');
@@ -2100,14 +2216,23 @@ function attachHandlers(){
     if(document.getElementById('c_bride')) state.client.bride=document.getElementById('c_bride').value;
     if(document.getElementById('c_groom')) state.client.groom=document.getElementById('c_groom').value;
     if(document.getElementById('c_host')) state.client.host=document.getElementById('c_host').value;
+    if(document.getElementById('c_event_name')) state.client.eventName=document.getElementById('c_event_name').value;
     state.client.startDate=document.getElementById('c_date').value;
     state.client.address=document.getElementById('c_address').value;
+    
+    // Auto-populate function date from Step 2 if Event Duration is 1 Day
+    if (String(state.client.days) === '1' && state.client.startDate) {
+      state.functions.forEach(f => {
+        f.date = state.client.startDate;
+      });
+    }
+    
     goStep(2);
   };
 
   // step 2
   const back1=document.getElementById('backTo1'); if(back1) back1.onclick=()=>goStep(1);
-  const toS3=document.getElementById('toStep3'); if(toS3) toS3.onclick=()=>goStep(3);
+  const toS3=document.getElementById('toStep3'); if(toS3) toS3.onclick=()=>goStep(3); // Go to step 3 (Choose Services option cards)
   document.querySelectorAll('.fdate-input').forEach(inp=>{
     inp.onchange=()=>{ state.functions.find(x=>x.id===inp.dataset.fid).date=inp.value; };
   });
@@ -2130,12 +2255,51 @@ function attachHandlers(){
   const addBtn=document.getElementById('addFuncBtn');
   if(addBtn) addBtn.onclick=()=>{
     const inp=document.getElementById('newFuncName');
-    if(inp.value.trim()){ state.functions.push(newFunction(inp.value.trim())); render(); }
+    if(inp.value.trim()){
+      const fn = newFunction(inp.value.trim());
+      // Auto-populate date if 1 day duration is selected
+      if (String(state.client.days) === '1' && state.client.startDate) {
+        fn.date = state.client.startDate;
+      }
+      state.functions.push(fn);
+      render();
+    }
   };
 
-  // step 3 (menu)
-  const back2=document.getElementById('backTo2'); if(back2) back2.onclick=()=>goStep(2);
-  const toS4=document.getElementById('toStep4'); if(toS4) toS4.onclick=()=>goStep(4);
+  // step 3 (choose services option cards)
+  const backToChoose2 = document.getElementById('backToChoose2');
+  if (backToChoose2) backToChoose2.onclick = () => goStep(2);
+  const toChooseStep4 = document.getElementById('toChooseStep4');
+  if (toChooseStep4) {
+    toChooseStep4.onclick = () => {
+      const foodSelected = state.selectedServices.food;
+      const setupSelected = state.selectedServices.setup;
+      const additionalSelected = state.selectedServices.additional;
+      if (foodSelected) goStep(4);
+      else if (setupSelected || additionalSelected) goStep(5);
+      else goStep(6);
+    };
+  }
+  document.querySelectorAll('[data-choicesvc]').forEach(card => {
+    card.onclick = () => {
+      const name = card.dataset.choicesvc;
+      state.selectedServices[name] = !state.selectedServices[name];
+      render();
+    };
+  });
+
+  // step 4 (menu)
+  const backToChooseServicesBtn = document.getElementById('backToChooseServicesBtn');
+  if (backToChooseServicesBtn) backToChooseServicesBtn.onclick = () => goStep(3);
+  const toServicesBtn = document.getElementById('toServicesBtn');
+  if (toServicesBtn) {
+    toServicesBtn.onclick = () => {
+      const setupSelected = state.selectedServices.setup;
+      const additionalSelected = state.selectedServices.additional;
+      if (setupSelected || additionalSelected) goStep(5);
+      else goStep(6);
+    };
+  }
   document.querySelectorAll('[data-tab]').forEach(t=>{ t.onclick=()=>{ currentFuncId=t.dataset.tab; render(); }; });
   document.querySelectorAll('[data-cathead]').forEach(h=>{
     h.onclick=()=>{
@@ -2198,9 +2362,17 @@ function attachHandlers(){
     };
   });
 
-  // step 4 (services)
-  const back3=document.getElementById('backTo3'); if(back3) back3.onclick=()=>goStep(3);
-  const toS5=document.getElementById('toStep5'); if(toS5) toS5.onclick=()=>goStep(5);
+  // step 5 (services)
+  const backToMenuOrChooseBtn = document.getElementById('backToMenuOrChooseBtn');
+  if (backToMenuOrChooseBtn) {
+    backToMenuOrChooseBtn.onclick = () => {
+      const foodSelected = state.selectedServices.food;
+      if (foodSelected) goStep(4);
+      else goStep(3);
+    };
+  }
+  const toSummaryBtn = document.getElementById('toSummaryBtn');
+  if (toSummaryBtn) toSummaryBtn.onclick = () => goStep(6);
   document.querySelectorAll('[data-setupfn]').forEach(card=>{
     card.onclick=()=>{
       const f=state.functions.find(x=>x.id===card.dataset.setupfn);
@@ -2216,9 +2388,20 @@ function attachHandlers(){
     };
   });
 
-  // step 5 (summary)
-  const back4=document.getElementById('backTo4'); if(back4) back4.onclick=()=>goStep(4);
-  const toS6=document.getElementById('toStep6'); if(toS6) toS6.onclick=()=>goStep(6);
+  // step 6 (summary)
+  const backToServicesOrMenuOrChooseBtn = document.getElementById('backToServicesOrMenuOrChooseBtn');
+  if (backToServicesOrMenuOrChooseBtn) {
+    backToServicesOrMenuOrChooseBtn.onclick = () => {
+      const setupSelected = state.selectedServices.setup;
+      const additionalSelected = state.selectedServices.additional;
+      const foodSelected = state.selectedServices.food;
+      if (setupSelected || additionalSelected) goStep(5);
+      else if (foodSelected) goStep(4);
+      else goStep(3);
+    };
+  }
+  const toThankYouBtn = document.getElementById('toThankYouBtn');
+  if (toThankYouBtn) toThankYouBtn.onclick = () => goStep(7);
   document.querySelectorAll('[data-removepill]').forEach(x=>{
     x.onclick=(ev)=>{
       ev.stopPropagation();
@@ -2229,8 +2412,9 @@ function attachHandlers(){
     };
   });
 
-  // step 6 (thank you)
-  const back5=document.getElementById('backTo5'); if(back5) back5.onclick=()=>goStep(5);
+  // step 7 (thank you)
+  const backToSummaryBtn = document.getElementById('backToSummaryBtn');
+  if (backToSummaryBtn) backToSummaryBtn.onclick = () => goStep(6);
   const dl=document.getElementById('downloadPdf'); if(dl) dl.onclick=generatePdf;
 }
 
@@ -2261,11 +2445,11 @@ function generatePdf(){
       });
       
       const catTitle = txt('cat_' + cat.key) || cat.title;
-      const coverUrl = CATEGORY_COVERS[cat.key] || '/assets/royal_buffet_setup.png';
+      const coverUrl = CATEGORY_COVERS[cat.key] || 'assets/royal_buffet_setup.png';
       categoriesHtml += `
         <div class="pdf-category-group" style="page-break-inside: avoid; position: relative; overflow: hidden;">
-          <div class="section-watermark" style="font-size: 32px; color: rgba(124, 58, 76, 0.03) !important;">Udaipur Caterers</div>
-          <div class="pdf-category-banner" style="position: relative; width: 100%; height: 90px; border-radius: 6px; overflow: hidden; margin-bottom: 8px; page-break-after: avoid; background-color: #7C3A4C !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important;">
+          <div class="section-watermark" style="font-size: 32px; color: rgba(255, 107, 0, 0.03) !important;">Udaipur Caterers</div>
+          <div class="pdf-category-banner" style="position: relative; width: 100%; height: 90px; border-radius: 6px; overflow: hidden; margin-bottom: 8px; page-break-after: avoid; background-color: #FF6B00 !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important;">
             <img src="${coverUrl}" style="width: 100%; height: 100%; object-fit: cover; filter: brightness(0.65);" />
             <div class="image-watermark mini">Udaipur Caterers</div>
             <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; align-items: center; padding-left: 15px; box-sizing: border-box;">
@@ -2287,13 +2471,13 @@ function generatePdf(){
 
     const setupLine = f.setupTheme ? `
       <div class="pdf-category-group" style="page-break-inside: avoid;">
-        <div class="pdf-category-banner" style="position: relative; width: 100%; height: 90px; border-radius: 6px; overflow: hidden; margin-bottom: 8px; page-break-after: avoid; background-color: #7C3A4C !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important;">
+        <div class="pdf-category-banner" style="position: relative; width: 100%; height: 90px; border-radius: 6px; overflow: hidden; margin-bottom: 8px; page-break-after: avoid; background-color: #FF6B00 !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important;">
           <img src="assets/royal_buffet_setup.png" style="width: 100%; height: 100%; object-fit: cover; filter: brightness(0.65);" />
           <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; align-items: center; padding-left: 15px; box-sizing: border-box;">
             <span style="font-family: 'Playfair Display', serif; font-size: 14px; font-weight: 700; color: #FFFFFF; text-shadow: 0 1px 3px rgba(0,0,0,0.6);">✨ ${state.lang==='en'?'Setup Theme':'सेटअप थीम'}</span>
           </div>
         </div>
-        <div style="font-size: 12px; font-weight: 600; color: #7C3A4C; padding-left: 10px; margin-bottom: 8px;">${f.setupTheme}</div>
+        <div style="font-size: 12px; font-weight: 600; color: #FF6B00; padding-left: 10px; margin-bottom: 8px;">${f.setupTheme}</div>
       </div>
     ` : '';
 
@@ -2327,11 +2511,12 @@ function generatePdf(){
   allServices.forEach(s => {
     const isBooked = state.services.has(s);
     const badgeText = isBooked 
-      ? (state.lang === 'en' ? '✓ Booked' : '✓ बुक किया गया')
+      ? (state.lang === 'en' ? '🗸 Booked' : '🗸 बुक किया गया')
       : (state.lang === 'en' ? 'Pending' : 'लंबित');
     const badgeClass = isBooked ? 'pdf-badge-booked' : 'pdf-badge-pending';
+    const boldStyle = isBooked ? 'font-weight: bold; color: #18181C !important;' : '';
     overallServicesHtml += `
-      <div class="pdf-service-item">
+      <div class="pdf-service-item" style="${boldStyle}">
         <span>${s}</span>
         <span class="pdf-badge ${badgeClass}">${badgeText}</span>
       </div>
@@ -2361,27 +2546,27 @@ function generatePdf(){
       print-color-adjust: exact !important;
     }
     :root {
-      --rose: #B85C74;
-      --rose-deep: #7C3A4C;
+      --rose: #FF9F43;
+      --rose-deep: #FF6B00;
       --gold: #D8A24B;
       --gold-light: #EFCB8B;
-      --cream: #FBF1E9;
-      --ivory: #FFFDFB;
+      --cream: #18181C;
+      --ivory: #FFFFFF;
       --line: #EFDCD9;
-      --muted: #93807E;
+      --muted: #52525B;
     }
     body {
-      background: #F5EFEB;
+      background: #18181C;
       margin: 0;
       padding: 40px 20px 100px 20px;
       font-family: 'Poppins', sans-serif;
-      color: #3A2A2E;
+      color: #18181C;
       display: flex;
       justify-content: center;
     }
     #print-content {
       background: #FFFDFB;
-      box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+      box-shadow: 0 10px 40px rgba(0,0,0,0.3);
       border-radius: 16px;
       width: 800px;
       padding: 50px 60px;
@@ -2414,7 +2599,7 @@ function generatePdf(){
     .pdf-logo h1 {
       font-family: 'Playfair Display', serif;
       font-size: 28px;
-      color: #7C3A4C;
+      color: var(--rose-deep);
       margin: 0;
       font-weight: 700;
     }
@@ -2440,27 +2625,27 @@ function generatePdf(){
     .pdf-caterer-details {
       text-align: right;
       font-size: 11px;
-      color: #93807E;
+      color: var(--muted);
       line-height: 1.5;
     }
     .pdf-client-card {
-      background: #7C3A4C;
-      border: 1px solid #7C3A4C;
+      background: #1E1E22;
+      border: 1px solid #2E2E32;
       border-radius: 12px;
       padding: 24px;
       margin-bottom: 30px;
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 15px;
-      box-shadow: 0 4px 12px rgba(124, 58, 76, 0.15);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
     }
     .pdf-client-card h3 {
       font-family: 'Playfair Display', serif;
       font-size: 18px;
-      color: #EFCB8B;
+      color: var(--rose-deep);
       grid-column: span 2;
       margin: 0 0 5px 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
       padding-bottom: 8px;
     }
     .pdf-detail-item {
@@ -2471,7 +2656,7 @@ function generatePdf(){
       font-size: 10px;
       font-weight: 600;
       text-transform: uppercase;
-      color: #EFCB8B;
+      color: var(--rose);
       margin-bottom: 2px;
       letter-spacing: 0.5px;
     }
@@ -2483,7 +2668,7 @@ function generatePdf(){
     .pdf-section-title {
       font-family: 'Playfair Display', serif;
       font-size: 18px;
-      color: #7C3A4C;
+      color: var(--rose-deep);
       border-bottom: 2px solid #D8A24B;
       padding-bottom: 6px;
       margin: 25px 0 15px 0;
@@ -2499,7 +2684,7 @@ function generatePdf(){
     .pdf-function-title {
       font-family: 'Playfair Display', serif;
       font-size: 16px;
-      color: #7C3A4C;
+      color: var(--rose-deep);
       font-weight: 700;
       margin: 0 0 4px 0;
       display: flex;
@@ -2507,13 +2692,13 @@ function generatePdf(){
     }
     .pdf-function-title span.date {
       font-size: 12px;
-      color: #93807E;
+      color: var(--muted);
       font-family: 'Poppins', sans-serif;
       font-weight: normal;
     }
     .pdf-function-meta {
       font-size: 11px;
-      color: #93807E;
+      color: var(--muted);
       font-style: italic;
       margin-bottom: 12px;
     }
@@ -2544,7 +2729,7 @@ function generatePdf(){
     }
     .pdf-item-bullet::before {
       content: '•';
-      color: #B85C74;
+      color: var(--rose-deep);
       font-weight: bold;
     }
     .pdf-services-grid {
@@ -2554,18 +2739,18 @@ function generatePdf(){
       page-break-inside: avoid;
     }
     .pdf-service-block {
-      border: 1px solid #7C3A4C;
+      border: 1px solid #2E2E32;
       border-radius: 8px;
       padding: 18px 20px;
-      background: #7C3A4C;
-      box-shadow: 0 4px 12px rgba(124, 58, 76, 0.15);
+      background: #1E1E22;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
     }
     .pdf-service-block h4 {
       font-family: 'Playfair Display', serif;
       font-size: 16px;
-      color: #EFCB8B;
+      color: var(--rose-deep);
       margin: 0 0 12px 0;
-      border-bottom: 1px solid rgba(255,255,255,0.2);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
       padding-bottom: 8px;
     }
     .pdf-service-item {
@@ -2574,7 +2759,7 @@ function generatePdf(){
       align-items: center;
       font-size: 12.5px;
       padding: 7px 0;
-      border-bottom: 1px dashed rgba(255,255,255,0.15);
+      border-bottom: 1px dashed rgba(255,255,255,0.1);
       color: #ffffff;
     }
     .pdf-service-item:last-child {
@@ -2590,19 +2775,19 @@ function generatePdf(){
       display: inline-block;
     }
     .pdf-badge-booked {
-      background: #EFCB8B;
-      color: #7C3A4C;
+      background: #4C7A54;
+      color: #FFFFFF;
     }
     .pdf-badge-pending {
-      background: rgba(255,255,255,0.15);
-      color: rgba(255,255,255,0.75);
+      background: rgba(255,255,255,0.08);
+      color: rgba(255,255,255,0.6);
     }
     .pdf-print-tfoot {
       display: table-footer-group;
     }
     .pdf-footer-bar {
       width: 100%;
-      background: #7C3A4C;
+      background: #1E1E22;
       color: #FFFFFF;
       font-family: 'Playfair Display', serif;
       font-size: 11px;
@@ -2632,14 +2817,15 @@ function generatePdf(){
       border: 1.5px solid #D8A24B;
       border-radius: 16px;
       margin-top: 40px;
-      background: #FBF1E9;
+      background: #1E1E22;
+      color: #FFFFFF;
       page-break-before: always;
       page-break-inside: avoid;
     }
     .pdf-blessings-title {
       font-family: 'Playfair Display', serif;
       font-size: 22px;
-      color: #7C3A4C;
+      color: var(--rose-deep);
       margin: 0 0 12px 0;
       font-weight: 700;
     }
@@ -2647,7 +2833,7 @@ function generatePdf(){
       font-family: 'Cormorant Garamond', serif;
       font-style: italic;
       font-size: 15px;
-      color: #7C3A4C;
+      color: #FFFFFF;
       line-height: 1.8;
       max-width: 580px;
       margin: 0 auto 24px auto;
@@ -2656,7 +2842,7 @@ function generatePdf(){
       font-family: 'Playfair Display', serif;
       font-size: 28px;
       font-weight: 700;
-      color: #7C3A4C;
+      color: var(--rose-deep);
       display: inline-block;
       text-align: center;
       margin: 0 auto;
@@ -2684,7 +2870,7 @@ function generatePdf(){
     .pdf-designer-credit {
       font-family: 'Poppins', sans-serif;
       font-size: 9px;
-      color: #93807E;
+      color: var(--muted);
       opacity: 0.8;
       letter-spacing: 1.2px;
       margin-top: 24px;
@@ -2693,7 +2879,7 @@ function generatePdf(){
       font-weight: 500;
     }
     .pdf-designer-credit a {
-      color: #93807E;
+      color: var(--muted);
       text-decoration: none;
       transition: color 0.2s ease;
     }
@@ -2710,14 +2896,14 @@ function generatePdf(){
       transform: translateX(-50%);
       display: flex;
       gap: 16px;
-      background: rgba(124, 58, 76, 0.85);
+      background: rgba(24, 24, 28, 0.85);
       -webkit-backdrop-filter: blur(12px);
       backdrop-filter: blur(12px);
       padding: 12px 24px;
       border-radius: 40px;
       box-shadow: 0 10px 30px rgba(0,0,0,0.25);
       z-index: 1000;
-      border: 1px solid rgba(239, 203, 139, 0.3);
+      border: 1px solid rgba(255, 107, 0, 0.35);
       width: max-content;
     }
     .action-btn {
@@ -2738,22 +2924,23 @@ function generatePdf(){
     }
     .print-btn {
       background: #FFFDFB;
-      color: #7C3A4C;
+      color: var(--rose-deep);
     }
     .print-btn:hover {
       background: #EFCB8B;
-      color: #7C3A4C;
+      color: #18181C;
       transform: translateY(-1px);
     }
     .save-btn {
-      background: linear-gradient(135deg, #D8A24B 0%, #EFCB8B 100%);
-      color: #7C3A4C;
-      box-shadow: 0 4px 12px rgba(216, 162, 75, 0.2);
+      background: linear-gradient(135deg, var(--rose-deep) 0%, var(--rose) 100%);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(255, 107, 0, 0.2);
     }
     .save-btn:hover {
       background: #FFFDFB;
+      color: var(--rose-deep);
       transform: translateY(-1px);
-      box-shadow: 0 6px 16px rgba(216, 162, 75, 0.3);
+      box-shadow: 0 6px 16px rgba(255, 107, 0, 0.3);
     }
     
     @media (max-width: 840px) {
@@ -2803,7 +2990,7 @@ function generatePdf(){
         width: 100% !important;
         margin: 0 !important;
         box-sizing: border-box !important;
-        background-color: #7C3A4C !important;
+        background-color: #1E1E22 !important;
         color: #FFFFFF !important;
         z-index: 9999 !important;
         -webkit-transform: translate3d(0, 0, 0) !important;
@@ -2839,7 +3026,7 @@ function generatePdf(){
           <td style="border: none; padding: 0;">
             <!-- Client Info Card -->
             <div class="pdf-client-card">
-              <h3>${isWedding ? (state.lang==='en'?'Wedding Catering Proposal':'विवाह कैटरिंग प्रस्ताव') : (state.lang==='en'?'Catering Service Proposal':'कैटरिंग सर्विस प्रस्ताव')}</h3>
+              <h3>${isWedding ? (state.lang==='en'?'Wedding Catering Proposal':'विवाह कैटरिंग प्रस्ताव') : (c.eventType === 'other' && c.eventName ? (c.eventName + (state.lang==='en'?' Proposal':' प्रस्ताव')) : (state.lang==='en'?'Catering Service Proposal':'कैटरिंग सर्विस प्रस्ताव'))}</h3>
               <div class="pdf-detail-item">
                 <label>${state.lang==='en'?'Family Name':'पारिवारिक नाम'}</label>
                 <span>${c.family || '—'}</span>
