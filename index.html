@@ -957,7 +957,10 @@
       // Add Jalebi to Mithai
       const mithaiCat = window.FOOD_CATEGORIES.find(c => c.key === 'mithai');
       if (mithaiCat) {
-        const hasJalebi = mithaiCat.items.some(item => Array.isArray(item) && item[0] === 'Jalebi');
+        const hasJalebi = mithaiCat.items.some(item =>
+          (Array.isArray(item) && (item[0] === 'Jalebi' || item[0] === 'जलेबी')) ||
+          (item && item.items && item.items.some(sub => sub[0] === 'Jalebi' || sub[0] === 'जलेबी'))
+        );
         if (!hasJalebi) {
           mithaiCat.items.unshift(['Jalebi', '🥨']);
         }
