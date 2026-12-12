@@ -400,7 +400,12 @@
     color: #b8a6a4;
   }
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 20px;}
-  @media(max-width:640px){.grid2{grid-template-columns:1fr;}}
+  .grid2 .field{min-width:0;}
+  .grid2 .field-full{grid-column:span 2;}
+  @media(max-width:768px){
+    .grid2{grid-template-columns:1fr;gap:0;}
+    .grid2 .field-full{grid-column:span 1;}
+  }
 
   .btn{
     font-family:'Poppins';font-weight:500;font-size:14px;letter-spacing:.3px;
@@ -478,6 +483,19 @@
   .func-tab.active{background:var(--rose);color:var(--ivory);border-color:var(--rose);}
   .func-tab .cnt{font-size:10.5px;background:rgba(0,0,0,.12);border-radius:10px;padding:1px 6px;}
   .func-tab.active .cnt{background:rgba(255,255,255,.25);}
+  .time-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding:10px 12px;background:#FBF1E9;border:1px solid var(--line);border-radius:14px;align-items:center;}
+  .time-tabs-label{font-size:11.5px;font-weight:600;color:var(--muted);margin-right:4px;}
+  .time-tab{
+    padding:7px 14px;border-radius:16px;border:1px solid var(--line);background:#fff;
+    font-size:13px;font-weight:600;cursor:pointer;color:var(--ink);transition:.2s;
+    display:inline-flex;align-items:center;gap:6px;touch-action:manipulation;
+  }
+  .time-tab:hover{border-color:var(--rose);}
+  .time-tab.active{background:var(--rose-deep);color:#fff;border-color:var(--rose-deep);box-shadow:0 3px 10px rgba(255,107,0,0.2);}
+  .time-tab .cnt{font-size:10.5px;background:rgba(0,0,0,.1);border-radius:10px;padding:1px 6px;}
+  .time-tab.active .cnt{background:rgba(255,255,255,.25);}
+  .sum-time-block{margin:12px 0 16px;padding:12px 14px;border:1px solid var(--line);border-left:3.5px solid var(--rose-deep);border-radius:10px;background:#FFFDFB;}
+  .sum-time-title{font-family:'Playfair Display',serif;font-size:15px;font-weight:700;color:var(--rose-deep);margin:0 0 10px;display:flex;align-items:center;gap:6px;}
   .add-func{display:flex;gap:8px;align-items:center;margin-bottom:22px;flex-wrap:wrap;}
   .add-func input{flex:1;min-width:140px;}
 
@@ -529,12 +547,18 @@
     margin-bottom: 6px;
     font-weight: 500;
   }
+  .func-card-grid > div {
+    min-width: 0;
+  }
   .func-card input[type=date], .func-card input[type=number] {
     background: rgba(255, 255, 255, 0.08);
     border: 1px solid rgba(255, 255, 255, 0.2);
     color: var(--ivory);
     border-radius: 8px;
     padding: 9px 12px;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
   }
   .func-card input[type=date]:focus, .func-card input[type=number]:focus {
     border-color: var(--gold-light);
@@ -647,7 +671,7 @@
     background: #ffffff;
   }
   .cat.open .cat-body {
-    max-height: 2500px;
+    max-height: 25000px;
   }
   .item-grid {
     display: grid;
@@ -803,6 +827,192 @@
   .svc-card .stamp2{position:absolute;top:6px;right:6px;width:16px;height:16px;border-radius:50%;background:var(--gold);display:none;align-items:center;justify-content:center;color:#fff;font-size:10px;}
   .svc-card.sel .stamp2{display:flex;}
 
+  /* Step 4: Select Services Needed (Luxury Feature Cards) */
+  .choice-svc-grid{
+    display:grid;
+    grid-template-columns:repeat(3, minmax(0, 1fr));
+    gap:16px;
+    margin:24px 0 18px;
+  }
+  .choice-svc-card{
+    position:relative;
+    background:#FFFFFF;
+    border:1.5px solid var(--line);
+    border-radius:18px;
+    padding:22px 18px 18px;
+    cursor:pointer;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    gap:14px;
+    transition:transform .22s ease, box-shadow .22s ease, border-color .22s ease, background .22s ease;
+    box-shadow:0 4px 16px rgba(24,24,28,0.04);
+    touch-action:manipulation;
+    user-select:none;
+    overflow:hidden;
+  }
+  .choice-svc-card:hover{
+    transform:translateY(-4px);
+    border-color:var(--rose);
+    box-shadow:0 12px 26px rgba(255,107,0,0.12);
+  }
+  .choice-svc-card.sel{
+    background:linear-gradient(155deg, #18181C 0%, #2C211B 100%);
+    border-color:var(--rose-deep);
+    box-shadow:0 14px 32px rgba(255,107,0,0.22);
+  }
+  .choice-svc-card.sel::before{
+    content:"";
+    position:absolute;
+    top:0;left:0;right:0;
+    height:3px;
+    background:linear-gradient(90deg, var(--gold), var(--rose-deep), var(--rose));
+  }
+  .choice-svc-top{
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:12px;
+  }
+  .choice-svc-icon{
+    width:52px;
+    height:52px;
+    border-radius:14px;
+    background:rgba(255,107,0,0.1);
+    border:1px solid rgba(255,107,0,0.25);
+    color:var(--rose-deep);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+    transition:all .22s ease;
+  }
+  .choice-svc-card.sel .choice-svc-icon{
+    background:linear-gradient(135deg, var(--rose-deep), var(--rose));
+    border-color:var(--gold-light);
+    color:#FFFFFF;
+    box-shadow:0 6px 16px rgba(255,107,0,0.35);
+  }
+  .choice-svc-status{
+    font-size:11px;
+    font-weight:600;
+    padding:4px 10px;
+    border-radius:20px;
+    background:#F4F4F5;
+    color:var(--muted);
+    border:1px solid #E4E4E7;
+    white-space:nowrap;
+    transition:all .2s ease;
+  }
+  .choice-svc-card.sel .choice-svc-status{
+    background:rgba(76,122,84,0.22);
+    color:#A7F3D0;
+    border-color:rgba(167,243,208,0.35);
+  }
+  .choice-svc-title{
+    font-family:'Playfair Display', serif;
+    font-size:17px;
+    font-weight:700;
+    color:var(--ink);
+    line-height:1.3;
+    margin:0 0 6px;
+  }
+  .choice-svc-card.sel .choice-svc-title{
+    color:#FFFFFF;
+  }
+  .choice-svc-desc{
+    font-size:12.5px;
+    line-height:1.5;
+    color:var(--muted);
+    margin:0;
+  }
+  .choice-svc-card.sel .choice-svc-desc{
+    color:rgba(255,255,255,0.78);
+  }
+  .choice-svc-tags{
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+    padding-top:12px;
+    border-top:1px dashed var(--line);
+  }
+  .choice-svc-card.sel .choice-svc-tags{
+    border-top-color:rgba(255,255,255,0.14);
+  }
+  .choice-svc-tag{
+    font-size:10.5px;
+    font-weight:500;
+    padding:3px 9px;
+    border-radius:12px;
+    background:#FFF7F0;
+    color:var(--rose-deep);
+    border:1px solid rgba(255,107,0,0.2);
+  }
+  .choice-svc-card.sel .choice-svc-tag{
+    background:rgba(255,255,255,0.08);
+    color:var(--gold-light);
+    border-color:rgba(239,203,139,0.25);
+  }
+  .choice-svc-footer{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    font-size:12px;
+    font-weight:600;
+    color:var(--rose-deep);
+    padding-top:4px;
+  }
+  .choice-svc-card.sel .choice-svc-footer{
+    color:var(--rose);
+  }
+  .choice-svc-switch{
+    width:38px;
+    height:22px;
+    border-radius:20px;
+    background:#E4E4E7;
+    position:relative;
+    transition:background .22s ease;
+    flex-shrink:0;
+  }
+  .choice-svc-switch::after{
+    content:"";
+    position:absolute;
+    top:3px;left:3px;
+    width:16px;height:16px;
+    border-radius:50%;
+    background:#FFFFFF;
+    box-shadow:0 1px 3px rgba(0,0,0,0.25);
+    transition:transform .22s ease;
+  }
+  .choice-svc-card.sel .choice-svc-switch{
+    background:var(--rose-deep);
+  }
+  .choice-svc-card.sel .choice-svc-switch::after{
+    transform:translateX(16px);
+  }
+  .choice-svc-summary-bar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    padding:12px 16px;
+    border-radius:12px;
+    background:#FFF7F0;
+    border:1px solid rgba(255,107,0,0.22);
+    font-size:12.5px;
+    color:var(--ink);
+    margin-bottom:4px;
+  }
+  @media(max-width:860px){
+    .choice-svc-grid{grid-template-columns:1fr;gap:14px;}
+  }
+  @media(max-width:640px){
+    .choice-svc-card{padding:18px 16px 15px;gap:12px;}
+    .choice-svc-icon{width:46px;height:46px;}
+    .choice-svc-title{font-size:16px;}
+    .choice-svc-summary-bar{flex-direction:column;align-items:flex-start;font-size:12px;}
+  }
+
   /* summary */
   .summary-block{margin-bottom:26px;padding-bottom:18px;border-bottom:1px dashed var(--line);}
   .summary-block:last-child{border-bottom:none;}
@@ -861,41 +1071,73 @@
 
   html{-webkit-text-size-adjust:100%;}
   body{overflow-x:hidden;}
-  input[type=text], input[type=number], input[type=date], select, textarea{font-size:16px;}
+  input[type=text], input[type=number], input[type=date], select, textarea{font-size:16px;max-width:100%;min-width:0;box-sizing:border-box;}
+  .topbar-right{display:flex;align-items:center;gap:16px;}
   .btn, .day-pill, .func-tab, .pill-btn{-webkit-tap-highlight-color:transparent;}
   .item-card, .svc-card, .evt-card, .day-pill, .func-tab, .cat-head, .btn{touch-action:manipulation;}
 
   @media(max-width:640px){
-    #app{padding:135px 14px 60px;}
-    .panel{padding:18px 16px;}
-    .panel h2{font-size:23px;}
+    #app{padding:108px 12px 50px;}
+    .panel{padding:18px 14px;}
+    .panel h2{font-size:22px;}
     .panel .sub{font-size:12.5px;margin-bottom:18px;}
-    #splash h1{font-size:30px;}
+    .glass-box{padding:32px 22px;margin:16px;width:calc(100% - 32px);}
+    #splash h1{font-size:26px;white-space:normal;}
     #splash .tag{font-size:11px;letter-spacing:2px;}
     #splash button{padding:12px 30px;font-size:14px;}
-    header.topbar{flex-wrap:wrap;gap:10px;padding:10px 14px 14px;}
-    .brand .name{font-size:18px;}
-    .steps{flex-basis:100%;justify-content:center;}
+    header.topbar{flex-wrap:wrap;gap:8px 10px;padding:10px 14px 12px;}
+    .brand{gap:9px;min-width:0;}
+    .brand .mark{width:38px;height:38px;font-size:14px;flex-shrink:0;}
+    .brand .name{font-size:17px;line-height:1.15;}
+    .brand .loc{font-size:7.5px;letter-spacing:1px;}
+    .topbar-right{display:contents;}
+    .steps{flex-basis:100%;justify-content:center;gap:5px;}
+    .client-preview-col{padding:20px 16px;}
+    .client-form-col{padding:22px 16px;}
+    .preview-logo-row{margin-top:8px !important;margin-bottom:18px !important;}
+    .preview-proposal-title{font-size:20px !important;margin-bottom:8px !important;}
+    .preview-couple-name{margin-bottom:16px !important;}
+    #pv_address{max-width:100% !important;}
+    .days-radio{gap:6px;}
+    .day-pill{padding:7px 11px;font-size:12px;}
     .actions{flex-direction:column-reverse;gap:10px;align-items:stretch;}
     .actions .right{flex-direction:column-reverse;width:100%;}
     .actions .right .btn, .actions > .btn{width:100%;text-align:center;}
     .final-actions{flex-direction:column-reverse;}
     .final-actions .btn{width:100%;text-align:center;}
+    .func-card{padding:14px;}
+    .func-card-top b{font-size:17px;}
     .func-card-grid{grid-template-columns:1fr;gap:12px;}
-    .top-summary-card{padding:18px;gap:12px;}
-    .top-summary-card .item{flex:1 1 40%;}
-    .evt-grid, .item-grid, .svc-grid, .status-grid{grid-template-columns:repeat(auto-fill,minmax(108px,1fr));}
+    .top-summary-card{padding:16px;gap:12px;}
+    .top-summary-card .item{flex:1 1 45%;min-width:120px;}
+    .evt-grid, .svc-grid, .status-grid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr));}
+    .cat-head{padding:12px 14px;gap:8px;}
+    .cat-head .left{gap:10px;min-width:0;flex:1;}
+    .cat-title{font-size:14px;line-height:1.3;word-break:break-word;}
+    .cat-count{white-space:nowrap;flex-shrink:0;font-size:10.5px;padding:2px 7px;}
+    .cat-hero{height:120px;}
+    .cat-hero-title{font-size:17px;}
+    .section-watermark{font-size:28px;}
+    .sub-cat{margin:8px 10px;}
+    .sub-cat-head{padding:10px 12px;font-size:13px;gap:8px;}
+    .item-grid, .sub-cat .item-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:10px 10px 14px;}
+    .item-card{padding:9px 8px;min-height:40px;border-radius:14px;}
+    .item-name{font-size:12px;word-break:break-word;}
     .add-func{flex-direction:column;align-items:stretch;}
     .add-func button{width:100%;}
     .func-tabs{gap:6px;}
     .func-tab{padding:8px 12px;font-size:12.5px;}
+    .time-tabs{padding:8px 10px;gap:6px;}
+    .time-tabs-label{flex-basis:100%;margin-bottom:2px;}
+    .time-tab{padding:6px 11px;font-size:12px;}
     .wishes-box{padding:18px 16px;}
     .pill-row{flex-direction:column;align-items:stretch;}
     .pill-btn{justify-content:center;}
   }
   @media(max-width:380px){
-    .evt-grid, .item-grid, .svc-grid, .status-grid{grid-template-columns:repeat(auto-fill,minmax(94px,1fr));}
-    .brand .mark{width:38px;height:38px;font-size:14px;}
+    .evt-grid, .svc-grid, .status-grid{grid-template-columns:repeat(auto-fill,minmax(100px,1fr));}
+    .item-grid, .sub-cat .item-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;}
+    .brand .mark{width:34px;height:34px;font-size:14px;}
   }
 
   /* Sub-accordion styles */
@@ -926,7 +1168,7 @@
     background: #fff;
   }
   .sub-cat.open .sub-cat-body {
-    max-height: 1000px;
+    max-height: 12000px;
   }
   .sub-cat.open .sub-chev {
     transform: rotate(180deg);
@@ -969,7 +1211,7 @@
         <div class="loc">SWAAD KA WAADA</div>
       </div>
     </div>
-    <div style="display: flex; align-items: center; gap: 16px;">
+    <div class="topbar-right">
       <div class="lang-toggle" onclick="toggleLanguage()">
         <span id="langEn" class="active">En</span>
         <span class="sep">|</span>
@@ -1507,9 +1749,37 @@ function toggleLanguage() {
 let fnCounter=0;
 let currentFuncId=null;
 let activeSubAccordions = new Set();
+const TIME_SLOTS = ['morning', 'day', 'night'];
+
 function newFunction(name){
   fnCounter++;
-  return {id:'f'+fnCounter, name:name, date:'', members:'', time:new Set(), selections:{}, setupTheme:null, activeCat:null};
+  return {id:'f'+fnCounter, name:name, date:'', members:'', time:new Set(), selectionsByTime:{}, setupTheme:null, activeCat:null, activeTime:null};
+}
+function getFuncSlots(func){
+  if (!func || !func.time || func.time.size === 0) return ['default'];
+  return TIME_SLOTS.filter(t => func.time.has(t));
+}
+function getActiveSlot(func){
+  const slots = getFuncSlots(func);
+  if (func.activeTime && slots.includes(func.activeTime)) return func.activeTime;
+  func.activeTime = slots[0];
+  return slots[0];
+}
+function getSlotSelections(func, slotKey){
+  if (!func.selectionsByTime) func.selectionsByTime = {};
+  if (!func.selectionsByTime[slotKey]) func.selectionsByTime[slotKey] = {};
+  return func.selectionsByTime[slotKey];
+}
+function countSlotSel(func, slotKey){
+  const map = (func.selectionsByTime && func.selectionsByTime[slotKey]) || {};
+  return Object.values(map).reduce((s, set) => s + set.size, 0);
+}
+function formatSlotLabel(slotKey){
+  const isEn = state.lang === 'en';
+  if (slotKey === 'morning') return isEn ? '🌅 Morning' : '🌅 सुबह (Morning)';
+  if (slotKey === 'day') return isEn ? '☀️ Day' : '☀️ दोपहर (Day)';
+  if (slotKey === 'night') return isEn ? '🌙 Night' : '🌙 रात (Night)';
+  return isEn ? '🍽️ Full Menu' : '🍽️ मुख्य मेनू';
 }
 function resetFunctionsForEvent(key){
   const evt = EVENT_TYPES.find(e=>e.key===key) || EVENT_TYPES[0];
@@ -1672,7 +1942,7 @@ function stepClient(){
         ${nameFields}
         <label class="field"><span>${txt('step2_date')}</span>
           <input type="date" id="c_date" value="${state.client.startDate}"></label>
-        <label class="field" style="grid-column: span 2;"><span>${txt('step2_address')}</span>
+        <label class="field field-full"><span>${txt('step2_address')}</span>
           <input type="text" id="c_address" value="${state.client.address}" placeholder="${txt('step2_address_ph')}"></label>
       </div>
       
@@ -1734,47 +2004,93 @@ function stepFunctions(){
 /* ---------------- STEP 3: Choose Services (Option Cards) ---------------- */
 function stepChooseServices() {
   const isHi = state.lang === 'hi';
-  
+
   if (!state.selectedServices) {
     state.selectedServices = { food: true, setup: true, additional: true };
   }
-  
+
+  const options = [
+    {
+      key: 'food',
+      title: isHi ? 'भोजन एवं कैटरिंग' : 'Catering & Food Service',
+      sub: isHi ? 'स्नैक्स, स्टार्टर्स, स्वीट्स, लाइव काउंटर्स और मेन कोर्स व्यंजन चुनें।' : 'Select starters, live counters, desserts, and full main course dishes.',
+      tags: isHi ? ['20 कैटेगरी', '780+ व्यंजन', 'टाइम-वार मेनू'] : ['20 Categories', '780+ Dishes', 'Meal-Time Menus'],
+      svg: `<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 17h18"/>
+        <path d="M5 17a7 7 0 0 1 14 0"/>
+        <path d="M12 10V7"/>
+        <circle cx="12" cy="5.5" r="1.5"/>
+        <path d="M4 20h16"/>
+      </svg>`
+    },
+    {
+      key: 'setup',
+      title: isHi ? 'सेटअप एवं थीम' : 'Theme Setup Service',
+      sub: isHi ? 'शाही बफे काउंटर्स, लाइटिंग, ग्लास सेटअप और बैठने की थीम चुनें।' : 'Choose royal buffet layouts, glass counters, lighting, and seating themes.',
+      tags: isHi ? ['गोल्डन सेटअप', 'ग्लास थीम', 'लाइट व फ्रिल्स'] : ['Golden Setup', 'Glass Setup', 'Light & Frills'],
+      svg: `<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 21h18"/>
+        <path d="M5 21V11l7-6 7 6v10"/>
+        <path d="M2 11l10-8 10 8"/>
+        <path d="M9 21v-6a3 3 0 0 1 6 0v6"/>
+      </svg>`
+    },
+    {
+      key: 'additional',
+      title: isHi ? 'अन्य कार्यक्रम सेवाएं' : 'Other Event Services',
+      sub: isHi ? 'वेटर्स, टेंट, डेकोरेशन, फोटोग्राफी, साउंड और पंडित जी बुकिंग।' : 'Book waiters, tent, stage decoration, photography, sound, and pandit ji.',
+      tags: isHi ? ['स्टाफ व वेटर्स', 'टेंट व डेकोर', 'फोटो व साउंड'] : ['Waiters & Staff', 'Tent & Decor', 'Photo & Sound'],
+      svg: `<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3l1.9 3.9L18 8.8l-3 2.9.7 4.2L12 14l-3.7 1.9.7-4.2-3-2.9 4.1-1.9L12 3z"/>
+        <path d="M5 20h14"/>
+        <path d="M8 17v3M16 17v3"/>
+      </svg>`
+    }
+  ];
+
+  const activeCount = options.filter(o => state.selectedServices[o.key]).length;
+  const cardsHtml = options.map(opt => {
+    const isSel = !!state.selectedServices[opt.key];
+    return `
+      <div class="choice-svc-card ${isSel ? 'sel' : ''}" data-choicesvc="${opt.key}">
+        <div>
+          <div class="choice-svc-top">
+            <div class="choice-svc-icon">${opt.svg}</div>
+            <span class="choice-svc-status">${isSel ? (isHi ? '✓ शामिल है' : '✓ Included') : (isHi ? 'शामिल नहीं' : 'Not Included')}</span>
+          </div>
+          <h3 class="choice-svc-title" style="margin-top:14px;">${opt.title}</h3>
+          <p class="choice-svc-desc">${opt.sub}</p>
+        </div>
+        <div>
+          <div class="choice-svc-tags">
+            ${opt.tags.map(t => `<span class="choice-svc-tag">${t}</span>`).join('')}
+          </div>
+          <div class="choice-svc-footer" style="margin-top:12px;">
+            <span>${isSel ? (isHi ? 'प्रस्ताव में सक्रिय' : 'Active in Proposal') : (isHi ? 'चुनने के लिए टैप करें' : 'Tap to Include')}</span>
+            <span class="choice-svc-switch"></span>
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+
+  const summaryText = activeCount > 0
+    ? (isHi ? `आपके प्रस्ताव में <b>${activeCount} / 3</b> मुख्य सेवाएं शामिल हैं।` : `<b>${activeCount} of 3</b> core services included in your proposal.`)
+    : (isHi ? `कोई सेवा नहीं चुनी गई — आगे बढ़ने पर सीधे सारांश खुलेगा।` : `No service selected — Next will take you directly to Summary.`);
+
   return `
   <div class="panel animate-panel">
-    <span class="eyebrow">${state.lang === 'en' ? 'Step 4' : 'चरण 4'}</span>
+    <span class="eyebrow">${isHi ? 'चरण 4' : 'Step 4'}</span>
     <h2>${isHi ? 'सेवाएं चुनें (Select Services)' : 'Select Services Needed'}</h2>
-    <p class="sub">${isHi ? 'कृपया चुनें कि आप अपने इवेंट के लिए कौन-कौन सी सेवाएं देखना चाहते हैं।' : 'Please choose the services you wish to include in your proposal.'}</p>
-    
-    <div class="svc-grid" style="grid-template-columns: 1fr; gap: 16px; max-width: 500px; margin: 24px auto;">
-      <div class="svc-card ${state.selectedServices.food ? 'sel' : ''}" data-choicesvc="food" style="display: flex; align-items: center; justify-content: flex-start; text-align: left; gap: 16px; padding: 20px;">
-        <span class="stamp2">✓</span>
-        <span style="font-size: 32px;">🍽️</span>
-        <div>
-          <b style="font-size: 15px; display: block;">${isHi ? 'भोजन एवं कैटरिंग (Catering & Food)' : 'Catering & Food Service'}</b>
-          <span style="font-size: 12px; color: var(--muted); display: block; margin-top: 4px;">${isHi ? 'स्नैक्स, स्टार्टर्स, स्वीट्स, मेन कोर्स आदि व्यंजनों का चयन करें।' : 'Select starters, main course, desserts and food items.'}</span>
-        </div>
-      </div>
-      
-      <div class="svc-card ${state.selectedServices.setup ? 'sel' : ''}" data-choicesvc="setup" style="display: flex; align-items: center; justify-content: flex-start; text-align: left; gap: 16px; padding: 20px;">
-        <span class="stamp2">✓</span>
-        <span style="font-size: 32px;">🎪</span>
-        <div>
-          <b style="font-size: 15px; display: block;">${isHi ? 'सेटअप एवं थीम (Theme Setup)' : 'Theme Setup Service'}</b>
-          <span style="font-size: 12px; color: var(--muted); display: block; margin-top: 4px;">${isHi ? 'शाही बफे काउंटर्स, लाइटिंग और बैठने की थीम व्यवस्था चुनें।' : 'Choose theme setups, buffet layouts, and wedding setups.'}</span>
-        </div>
-      </div>
-      
-      <div class="svc-card ${state.selectedServices.additional ? 'sel' : ''}" data-choicesvc="additional" style="display: flex; align-items: center; justify-content: flex-start; text-align: left; gap: 16px; padding: 20px;">
-        <span class="stamp2">✓</span>
-        <span style="font-size: 32px;">💼</span>
-        <div>
-          <b style="font-size: 15px; display: block;">${isHi ? 'अन्य कार्यक्रम सेवाएं (Other Services)' : 'Other Event Services'}</b>
-          <span style="font-size: 12px; color: var(--muted); display: block; margin-top: 4px;">${isHi ? 'वेटर्स, फोटोग्राफी, साउंड, टेंट, डेकोरेशन, पंडित जी बुकिंग आदि।' : 'Book waiters, tent, decoration, photography, sound, ritual pandit.'}</span>
-        </div>
-      </div>
+    <p class="sub">${isHi ? 'कृपया चुनें कि आप अपने इवेंट के लिए कौन-कौन सी सेवाएं देखना चाहते हैं — किसी भी कार्ड पर टैप करके चालू या बंद करें।' : 'Choose which services to include in your proposal — tap any card to toggle it on or off.'}</p>
+
+    <div class="choice-svc-grid">${cardsHtml}</div>
+
+    <div class="choice-svc-summary-bar">
+      <span>✨ ${summaryText}</span>
+      <span style="font-size:11.5px;color:var(--muted);">${isHi ? 'आप कभी भी वापस आकर बदल सकते हैं' : 'You can change this anytime'}</span>
     </div>
-    
-    <div class="actions" style="margin-top: 32px;">
+
+    <div class="actions" style="margin-top: 24px;">
       <button class="btn ghost" id="backToChoose2">${txt('btn_back')}</button>
       <div class="right"><button class="btn" id="toChooseStep4">${txt('btn_next')}</button></div>
     </div>
@@ -1782,7 +2098,9 @@ function stepChooseServices() {
 }
 
 /* ---------------- STEP 4: menu builder ---------------- */
-function countSel(func){ return Object.values(func.selections).reduce((s,set)=>s+set.size,0); }
+function countSel(func){
+  return getFuncSlots(func).reduce((s, slot) => s + countSlotSel(func, slot), 0);
+}
 function categoriesForFunc(func){
   const nameLc = func.name.toLowerCase();
   return FOOD_CATEGORIES.filter(cat=>{
@@ -1796,8 +2114,21 @@ function stepMenu(){
       ${translateFuncName(f.name)} <span class="cnt">${countSel(f)}</span>
     </div>`).join('');
   const func = state.functions.find(f=>f.id===currentFuncId);
+  const slots = getFuncSlots(func);
+  const activeSlot = getActiveSlot(func);
+  const slotSelections = getSlotSelections(func, activeSlot);
+  const showTimeTabs = !(slots.length === 1 && slots[0] === 'default');
+  const timeTabsHtml = showTimeTabs ? `
+    <div class="time-tabs">
+      <span class="time-tabs-label">${state.lang === 'en' ? 'Meal Time:' : 'भोजन का समय:'}</span>
+      ${slots.map(slot => `
+        <div class="time-tab ${slot === activeSlot ? 'active' : ''}" data-timeslot="${slot}">
+          ${formatSlotLabel(slot)} <span class="cnt">${countSlotSel(func, slot)}</span>
+        </div>`).join('')}
+    </div>` : '';
+
   const cats = categoriesForFunc(func).map(cat=>{
-    const sel = func.selections[cat.key] || new Set();
+    const sel = slotSelections[cat.key] || new Set();
     const open = func.activeCat===cat.key;
     
     let baseItemsHtml = '';
@@ -1863,8 +2194,8 @@ function stepMenu(){
     `;
 
     const catIcon = CATEGORY_SVGS[cat.key] || DEFAULT_SVG;
-    const catIconHtml = catIcon.startsWith('/') 
-      ? `<img src="${catIcon}" alt="${catTitle}" class="cat-icon-svg">` 
+    const catIconHtml = (catIcon.startsWith('assets/') || catIcon.startsWith('/'))
+      ? `<img src="${encodeURI(catIcon)}" alt="${catTitle}" class="cat-icon-svg">`
       : catIcon;
 
     return `
@@ -1892,8 +2223,9 @@ function stepMenu(){
     <h2>${txt('step4_title')}</h2>
     <p class="sub">${txt('step4_sub')}</p>
     <div class="func-tabs">${tabs}</div>
+    ${timeTabsHtml}
     <div class="func-card-top" style="margin-bottom:18px;">
-      <b style="color:var(--rose-deep)">${translateFuncName(func.name)}</b>
+      <b style="color:var(--rose-deep)">${translateFuncName(func.name)}${showTimeTabs ? ' — ' + formatSlotLabel(activeSlot) : ''}</b>
       <span style="color:var(--muted);font-size:12.5px;">${func.date? formatDate(func.date):''}</span>
     </div>
     ${cats}
@@ -1979,16 +2311,43 @@ function computeTotalGuests(){
 function stepSummary(){
   const c=state.client;
   const funcBlocks = state.functions.map(f=>{
-    const cats = categoriesForFunc(f).map(cat=>{
-      const set = f.selections[cat.key];
-      if(!set || set.size===0) return '';
-      const tags = [...set].map(item=>`
-        <span class="tag" data-fid="${f.id}" data-cat="${cat.key}" data-item="${item}">
-          ${translateFoodItem(item)}<span class="tag-x" data-removepill="1">×</span>
-        </span>`).join('');
-      return `<div class="sum-cat"><div class="lbl">${txt('cat_' + cat.key) || cat.title}</div><div class="sum-tags">${tags}</div></div>`;
-    }).join('');
-    const timeTxt = f.time.size? [...f.time].join(', ') : '';
+    const slots = getFuncSlots(f);
+    const hasTimeSlots = !(slots.length === 1 && slots[0] === 'default');
+    const funcCats = categoriesForFunc(f);
+
+    let slotsHtml = '';
+    if (hasTimeSlots) {
+      slotsHtml = slots.map(slot => {
+        const slotSel = getSlotSelections(f, slot);
+        const catsHtml = funcCats.map(cat => {
+          const set = slotSel[cat.key];
+          if (!set || set.size === 0) return '';
+          const tags = [...set].map(item => `
+            <span class="tag" data-fid="${f.id}" data-slot="${slot}" data-cat="${cat.key}" data-item="${item}">
+              ${translateFoodItem(item)}<span class="tag-x" data-removepill="1">×</span>
+            </span>`).join('');
+          return `<div class="sum-cat"><div class="lbl">${txt('cat_' + cat.key) || cat.title}</div><div class="sum-tags">${tags}</div></div>`;
+        }).join('');
+        return `
+          <div class="sum-time-block">
+            <div class="sum-time-title">${formatSlotLabel(slot)}</div>
+            ${catsHtml || `<div class="empty-note">${state.lang==='en'?'No items selected for this meal time yet.':'इस समय के भोजन के लिए अभी कोई आइटम सेलेक्ट नहीं हुआ है।'}</div>`}
+          </div>`;
+      }).join('');
+    } else {
+      const slotSel = getSlotSelections(f, 'default');
+      slotsHtml = funcCats.map(cat=>{
+        const set = slotSel[cat.key];
+        if(!set || set.size===0) return '';
+        const tags = [...set].map(item=>`
+          <span class="tag" data-fid="${f.id}" data-slot="default" data-cat="${cat.key}" data-item="${item}">
+            ${translateFoodItem(item)}<span class="tag-x" data-removepill="1">×</span>
+          </span>`).join('');
+        return `<div class="sum-cat"><div class="lbl">${txt('cat_' + cat.key) || cat.title}</div><div class="sum-tags">${tags}</div></div>`;
+      }).join('');
+    }
+
+    const timeTxt = f.time.size? getFuncSlots(f).map(t => txt('step3_' + t) || t).join(', ') : '';
     const dateStr = f.date ? formatDate(f.date) : (state.lang==='en'?'Date not set':'तिथि निर्धारित नहीं है');
     const membersStr = f.members ? ((state.lang==='en'?'Guests: ':'मेहमान: ') + f.members) : '';
     const metaLine = [dateStr, membersStr, timeTxt].filter(Boolean).join(' · ');
@@ -1998,7 +2357,7 @@ function stepSummary(){
       <h3>${translateFuncName(f.name)}</h3>
       <div class="fdate">${metaLine}</div>
       ${setupLine}
-      ${cats || `<div class="empty-note">${state.lang==='en'?'No items selected for this function yet.':'इस कार्यक्रम के लिए अभी कोई आइटम सेलेक्ट नहीं हुआ है।'}</div>`}
+      ${slotsHtml || `<div class="empty-note">${state.lang==='en'?'No items selected for this function yet.':'इस कार्यक्रम के लिए अभी कोई आइटम सेलेक्ट नहीं हुआ है।'}</div>`}
     </div>`;
   }).join('');
 
@@ -2242,7 +2601,11 @@ function attachHandlers(){
   document.querySelectorAll('.ftime-input').forEach(inp=>{
     inp.onchange=()=>{
       const f=state.functions.find(x=>x.id===inp.dataset.fid);
-      if(inp.checked) f.time.add(inp.dataset.time); else f.time.delete(inp.dataset.time);
+      if(inp.checked) f.time.add(inp.dataset.time);
+      else {
+        f.time.delete(inp.dataset.time);
+        if(f.activeTime === inp.dataset.time) f.activeTime = null;
+      }
     };
   });
   document.querySelectorAll('[data-remove]').forEach(el=>{
@@ -2301,6 +2664,12 @@ function attachHandlers(){
     };
   }
   document.querySelectorAll('[data-tab]').forEach(t=>{ t.onclick=()=>{ currentFuncId=t.dataset.tab; render(); }; });
+  document.querySelectorAll('[data-timeslot]').forEach(ts=>{
+    ts.onclick=()=>{
+      const func=state.functions.find(f=>f.id===currentFuncId);
+      if(func){ func.activeTime = ts.dataset.timeslot; render(); }
+    };
+  });
   document.querySelectorAll('[data-cathead]').forEach(h=>{
     h.onclick=()=>{
       const func=state.functions.find(f=>f.id===currentFuncId);
@@ -2312,9 +2681,11 @@ function attachHandlers(){
   document.querySelectorAll('.item-card').forEach(card=>{
     card.onclick=()=>{
       const func=state.functions.find(f=>f.id===currentFuncId);
+      const slot=getActiveSlot(func);
+      const slotSel=getSlotSelections(func, slot);
       const key=card.dataset.cat, item=card.dataset.item;
-      if(!func.selections[key]) func.selections[key]=new Set();
-      const set=func.selections[key];
+      if(!slotSel[key]) slotSel[key]=new Set();
+      const set=slotSel[key];
       if(set.has(item)) set.delete(item); else set.add(item);
       render();
     };
@@ -2333,15 +2704,17 @@ function attachHandlers(){
       e.stopPropagation();
       const catKey = btn.dataset.addcat;
       const func = state.functions.find(f => f.id === currentFuncId);
+      const slot = getActiveSlot(func);
+      const slotSel = getSlotSelections(func, slot);
       const cat = FOOD_CATEGORIES.find(c => c.key === catKey);
       
       const customName = prompt("अपनी मनपसंद डिश या स्पेशल रिक्वेस्ट लिखें (Enter custom dish / special request):");
       if (customName && customName.trim()) {
         const trimmed = customName.trim();
         
-        // Add to selections
-        if (!func.selections[catKey]) func.selections[catKey] = new Set();
-        func.selections[catKey].add(trimmed);
+        // Add to selections for active time slot
+        if (!slotSel[catKey]) slotSel[catKey] = new Set();
+        slotSel[catKey].add(trimmed);
         
         // Add to category items list if it doesn't exist
         let exists = false;
@@ -2407,7 +2780,11 @@ function attachHandlers(){
       ev.stopPropagation();
       const tag=x.parentElement;
       const f=state.functions.find(fn=>fn.id===tag.dataset.fid);
-      if(f){ const set=f.selections[tag.dataset.cat]; if(set) set.delete(tag.dataset.item); }
+      if(f){
+        const slotSel = getSlotSelections(f, tag.dataset.slot || 'default');
+        const set=slotSel[tag.dataset.cat];
+        if(set) set.delete(tag.dataset.item);
+      }
       render();
     };
   });
@@ -2425,45 +2802,65 @@ function generatePdf(){
   const names = isWedding ? `${c.bride || '—'} & ${c.groom || '—'}` : (c.host || '—');
   const fileName = `${(c.family || 'Client').replace(/\s+/g, '_')}_Wedding_Catering_Booklet.pdf`;
 
-  // Compile Day-wise Menus
+  // Compile Day-wise & Meal-Time-wise Menus
   let functionsHtml = '';
   state.functions.forEach(f => {
-    let categoriesHtml = '';
+    const slots = getFuncSlots(f);
+    const hasTimeSlots = !(slots.length === 1 && slots[0] === 'default');
     const cats = categoriesForFunc(f);
-    
-    cats.forEach(cat => {
-      const set = f.selections[cat.key];
-      if (!set || set.size === 0) return;
-      
-      let itemsBullets = '';
-      set.forEach(item => {
-        itemsBullets += `
-          <div class="pdf-item-bullet">
-            <span>${translateFoodItem(item)}</span>
+    let categoriesHtml = '';
+
+    slots.forEach(slot => {
+      const slotSel = getSlotSelections(f, slot);
+      let slotCategoriesHtml = '';
+
+      cats.forEach(cat => {
+        const set = slotSel[cat.key];
+        if (!set || set.size === 0) return;
+
+        let itemsBullets = '';
+        set.forEach(item => {
+          itemsBullets += `
+            <div class="pdf-item-bullet">
+              <span>${translateFoodItem(item)}</span>
+            </div>
+          `;
+        });
+
+        const catTitle = txt('cat_' + cat.key) || cat.title;
+        const coverUrl = CATEGORY_COVERS[cat.key] || 'assets/royal_buffet_setup.png';
+        slotCategoriesHtml += `
+          <div class="pdf-category-group" style="page-break-inside: avoid; position: relative; overflow: hidden;">
+            <div class="section-watermark" style="font-size: 32px; color: rgba(255, 107, 0, 0.03) !important;">Udaipur Caterers</div>
+            <div class="pdf-category-banner" style="position: relative; width: 100%; height: 90px; border-radius: 6px; overflow: hidden; margin-bottom: 8px; page-break-after: avoid; background-color: #FF6B00 !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important;">
+              <img src="${coverUrl}" style="width: 100%; height: 100%; object-fit: cover; filter: brightness(0.65);" />
+              <div class="image-watermark mini">Udaipur Caterers</div>
+              <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; align-items: center; padding-left: 15px; box-sizing: border-box;">
+                <span style="font-family: 'Playfair Display', serif; font-size: 14px; font-weight: 700; color: #FFFFFF; text-shadow: 0 1px 3px rgba(0,0,0,0.6);">${cat.icon} ${catTitle}</span>
+              </div>
+            </div>
+            <div class="pdf-items-list">
+              ${itemsBullets}
+            </div>
           </div>
         `;
       });
-      
-      const catTitle = txt('cat_' + cat.key) || cat.title;
-      const coverUrl = CATEGORY_COVERS[cat.key] || 'assets/royal_buffet_setup.png';
-      categoriesHtml += `
-        <div class="pdf-category-group" style="page-break-inside: avoid; position: relative; overflow: hidden;">
-          <div class="section-watermark" style="font-size: 32px; color: rgba(255, 107, 0, 0.03) !important;">Udaipur Caterers</div>
-          <div class="pdf-category-banner" style="position: relative; width: 100%; height: 90px; border-radius: 6px; overflow: hidden; margin-bottom: 8px; page-break-after: avoid; background-color: #FF6B00 !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important;">
-            <img src="${coverUrl}" style="width: 100%; height: 100%; object-fit: cover; filter: brightness(0.65);" />
-            <div class="image-watermark mini">Udaipur Caterers</div>
-            <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; align-items: center; padding-left: 15px; box-sizing: border-box;">
-              <span style="font-family: 'Playfair Display', serif; font-size: 14px; font-weight: 700; color: #FFFFFF; text-shadow: 0 1px 3px rgba(0,0,0,0.6);">${cat.icon} ${catTitle}</span>
+
+      if (slotCategoriesHtml !== '') {
+        if (hasTimeSlots) {
+          categoriesHtml += `
+            <div style="margin: 14px 0 10px; padding: 8px 14px; background: #1E1E22; color: #EFCB8B; border-left: 4px solid #FF6B00; border-radius: 6px; font-family: 'Playfair Display', serif; font-size: 14px; font-weight: 700; page-break-after: avoid;">
+              ${formatSlotLabel(slot)}
             </div>
-          </div>
-          <div class="pdf-items-list">
-            ${itemsBullets}
-          </div>
-        </div>
-      `;
+            ${slotCategoriesHtml}
+          `;
+        } else {
+          categoriesHtml += slotCategoriesHtml;
+        }
+      }
     });
 
-    const timeTxt = f.time.size ? [...f.time].map(t => txt('step3_' + t) || t).join(', ') : '';
+    const timeTxt = f.time.size ? getFuncSlots(f).map(t => txt('step3_' + t) || t).join(', ') : '';
     const inlineDate = f.date ? formatDate(f.date) : (state.lang==='en'?'Date not set':'तिथि निर्धारित नहीं है');
     const guestsPart = f.members ? ` — ${(state.lang==='en'?'Guests: ':'अतिथि: ') + f.members}` : '';
     const timePart = timeTxt ? ` · ${timeTxt}` : '';
